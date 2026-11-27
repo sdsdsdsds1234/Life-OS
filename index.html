@@ -1,65 +1,1152 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f6f4"><title>Life OS — личная система</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#f5f6f4;--panel:#fff;--panel2:#f8f9f7;--text:#202521;--muted:#858d86;--line:#e9ece8;--accent:#537b61;--accent2:#eaf1eb;--red:#c46c64;--redbg:#fbefed;--amber:#b88742;--amberbg:#f8f2e8;--blue:#6b83a6;--bluebg:#edf2f8;--shadow:0 10px 32px rgba(27,39,30,.045);--radius:17px}
-[data-theme="dark"]{color-scheme:dark;--bg:#171b19;--panel:#202623;--panel2:#252c28;--text:#edf1ed;--muted:#9aa59d;--line:#333c36;--accent:#91b59a;--accent2:#2b3a30;--red:#df9188;--redbg:#3b2928;--amber:#d6ad70;--amberbg:#3a3125;--blue:#9ab0d0;--bluebg:#293442;--shadow:0 12px 32px rgba(0,0,0,.16)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;letter-spacing:-.12px;transition:background .2s,color .2s}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit} .app{min-height:100vh;display:flex}.sidebar{width:246px;position:fixed;inset:0 auto 0 0;padding:27px 17px 18px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 31px}.brandmark{width:34px;height:34px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:white;font:800 16px Manrope;box-shadow:0 5px 12px #537b612e}.brandname{font:800 17px Manrope;letter-spacing:-.7px}.brandname span{color:var(--accent)}.navlabel{padding:0 11px;margin:12px 0 9px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.15px;text-transform:uppercase}.nav{display:grid;gap:4px}.navbtn{border:0;background:transparent;display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:11px;text-align:left;color:var(--muted);font-weight:600;transition:.18s}.navbtn:hover{background:var(--panel2);color:var(--text)}.navbtn.active{background:var(--accent2);color:var(--accent)}.navbtn svg{width:18px;height:18px;stroke-width:1.8}.navcount{margin-left:auto;font-size:11px;color:var(--muted);font-weight:500}.sidebar-bottom{margin-top:auto}.side-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 2px 17px}.side-card-title{font-weight:700;font-size:12px;margin-bottom:5px}.side-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}.profile{display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line)}.avatar{width:34px;height:34px;border-radius:50%;background:#dce8dd;color:#45644d;display:grid;place-items:center;font-weight:700}.profile strong{font-size:12px;display:block}.profile small{font-size:10px;color:var(--muted)}.main{margin-left:246px;width:calc(100% - 246px);min-height:100vh}.topbar{height:75px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px;background:color-mix(in srgb,var(--bg) 88%,transparent);position:sticky;top:0;z-index:4;backdrop-filter:blur(16px)}.crumb{color:var(--muted);font-size:12px}.top-actions{display:flex;align-items:center;gap:10px}.iconbtn,.searchbtn{border:1px solid var(--line);background:var(--panel);border-radius:10px;height:37px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted)}.iconbtn{width:37px}.iconbtn svg,.searchbtn svg{width:16px;height:16px}.searchbtn{padding:0 12px;font-size:12px;min-width:180px;justify-content:flex-start}.kbd{margin-left:auto;border:1px solid var(--line);border-radius:5px;padding:2px 5px;font-size:10px}.content{max-width:1450px;margin:0 auto;padding:35px 42px 60px}.pagehead{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:27px}.eyebrow{font-size:11px;color:var(--muted);margin-bottom:8px}.pagehead h1{font:800 29px Manrope;margin:0;letter-spacing:-1.1px}.subtitle{color:var(--muted);font-size:13px;margin-top:7px}.primary{border:0;background:var(--accent);color:white;padding:10px 15px;border-radius:10px;font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 10px #537b6120}.primary:hover{filter:brightness(1.06)}.primary svg{width:15px;height:15px}.secondary{border:1px solid var(--line);background:var(--panel);padding:9px 12px;border-radius:10px;font-size:12px;color:var(--text);font-weight:600}.grid{display:grid;gap:17px}.overview{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:19px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.stat{padding:18px 19px;min-height:119px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{width:29px;height:29px;border-radius:9px;background:var(--panel2);display:grid;place-items:center}.stat-icon svg{width:15px;height:15px}.stat-value{font:800 23px Manrope;letter-spacing:-.8px;margin:13px 0 4px}.stat-foot{font-size:10px;color:var(--muted)}.positive{color:var(--accent)}.dashboard-grid{grid-template-columns:minmax(0,1.55fr) minmax(280px,.9fr);align-items:start}.section-card{padding:19px 20px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.section-head h3{font:700 14px Manrope;margin:0}.subtle-link{border:0;background:none;color:var(--accent);font-size:11px;font-weight:700}.task-list{display:grid}.task{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0;padding-bottom:0}.check{width:17px;height:17px;border:1.5px solid #aeb8af;border-radius:6px;flex:none;background:transparent;display:grid;place-items:center}.check.done{background:var(--accent);border-color:var(--accent);color:white}.check svg{width:11px;height:11px}.task-info{min-width:0;flex:1}.task-title{font-size:12px;font-weight:600}.task-title.completed{text-decoration:line-through;color:var(--muted)}.task-meta{font-size:10px;color:var(--muted);margin-top:4px}.tag{display:inline-flex;align-items:center;padding:4px 7px;border-radius:6px;font-size:9px;font-weight:700;white-space:nowrap}.tag.work{background:var(--bluebg);color:var(--blue)}.tag.personal{background:var(--accent2);color:var(--accent)}.tag.warning{background:var(--amberbg);color:var(--amber)}.tag.danger{background:var(--redbg);color:var(--red)}.project-mini{padding:12px 0;border-bottom:1px solid var(--line)}.project-mini:last-child{border:0;padding-bottom:0}.project-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600}.project-row small{color:var(--muted);font-size:10px;font-weight:500}.progress{height:5px;border-radius:8px;background:var(--panel2);overflow:hidden;margin-top:10px}.progress span{height:100%;display:block;background:var(--accent);border-radius:8px}.bottom-grid{grid-template-columns:1.2fr .8fr;margin-top:17px}.activity{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.activity:last-child{border:0}.activity-dot{width:8px;height:8px;background:var(--accent);border-radius:50%}.activity strong{font-size:11px}.activity small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.event-date{width:38px;height:42px;background:var(--panel2);border-radius:9px;display:grid;place-content:center;text-align:center}.event-date b{font:800 15px Manrope}.event-date small{font-size:9px;color:var(--muted)}.event{display:flex;align-items:center;gap:11px;padding:9px 0}.event-info{font-size:11px;font-weight:600}.event-info small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.toolbar{display:flex;align-items:center;gap:9px;margin-bottom:16px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 11px;color:var(--muted);font-size:11px}.filter.active{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--accent2)}.spacer{flex:1}.table-card{overflow:hidden}.table{width:100%;border-collapse:collapse}.table th{text-align:left;padding:13px 17px;background:var(--panel2);color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.3px}.table td{padding:14px 17px;border-top:1px solid var(--line);font-size:11px}.table tr:hover td{background:var(--panel2)}.amount{font-weight:700;font-variant-numeric:tabular-nums}.income{color:var(--accent)}.expense{color:var(--red)}.muted{color:var(--muted)}.money-hero{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.money-hero .big{font:800 31px Manrope;letter-spacing:-1px;margin:8px 0}.money-hero p{margin:0;color:var(--muted);font-size:11px}.money-hero .hero-label{font-size:11px;color:var(--muted)}.money-split{grid-template-columns:1.1fr .9fr}.account{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.account:last-child{border:0}.account-icon{width:34px;height:34px;border-radius:10px;background:var(--panel2);display:grid;place-items:center}.account-icon svg{width:16px}.account-info{flex:1;font-size:11px;font-weight:600}.account-info small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.account-balance{font-weight:700;font-size:11px}.bar-row{display:grid;grid-template-columns:92px 1fr 65px;gap:10px;align-items:center;margin:15px 0;font-size:10px}.bar-bg{height:7px;background:var(--panel2);border-radius:8px;overflow:hidden}.bar-bg span{display:block;height:100%;background:var(--accent);border-radius:8px}.bar-row b{text-align:right;font-size:10px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-card{padding:19px}.project-card-top{display:flex;justify-content:space-between;align-items:center}.project-icon{width:37px;height:37px;border-radius:11px;background:var(--accent2);color:var(--accent);display:grid;place-items:center}.project-icon svg{width:18px}.project-card h3{font:700 15px Manrope;margin:17px 0 6px}.project-card p{font-size:11px;color:var(--muted);margin:0;line-height:1.55;min-height:34px}.project-stats{display:flex;justify-content:space-between;margin-top:16px;color:var(--muted);font-size:10px}.notes-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.note{padding:17px;min-height:165px;display:flex;flex-direction:column}.note h3{font:700 13px Manrope;margin:12px 0 7px}.note p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}.note-foot{margin-top:auto;padding-top:17px;display:flex;justify-content:space-between;color:var(--muted);font-size:9px}.empty{padding:35px;text-align:center;color:var(--muted);font-size:12px}.mobile-nav{display:none}.modal-backdrop{position:fixed;inset:0;background:#10171366;backdrop-filter:blur(4px);z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 25px 80px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal-head h2{font:800 18px Manrope;margin:0}.close{border:0;background:var(--panel2);width:30px;height:30px;border-radius:9px}.form-grid{display:grid;gap:13px}.field label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 11px;color:var(--text);outline:none;font-size:12px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}.field textarea{min-height:85px;resize:vertical}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:19px}.toast{position:fixed;bottom:25px;right:25px;background:var(--text);color:var(--bg);padding:11px 15px;border-radius:10px;font-size:11px;z-index:30;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.search-overlay{position:fixed;inset:0;background:#10171366;z-index:21;display:none;align-items:flex-start;justify-content:center;padding:15vh 15px}.search-overlay.show{display:flex}.searchbox{width:min(560px,100%);background:var(--panel);border-radius:15px;padding:14px;box-shadow:0 20px 70px #0003}.searchbox input{width:100%;border:0;outline:0;background:transparent;color:var(--text);padding:10px;font-size:14px}.searchhint{padding:10px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}
-@media(max-width:1050px){.overview{grid-template-columns:repeat(2,1fr)}.content{padding:28px 25px 45px}.topbar{padding:0 25px}.notes-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.sidebar{display:none}.main{margin:0;width:100%}.topbar{height:62px;padding:0 17px}.searchbtn{min-width:0;width:38px;padding:0;justify-content:center}.searchbtn span,.kbd{display:none}.content{padding:25px 16px 95px}.pagehead{align-items:flex-start;gap:12px}.pagehead h1{font-size:25px}.pagehead .primary{padding:9px 11px;font-size:11px}.dashboard-grid,.bottom-grid,.money-split{grid-template-columns:1fr}.overview{gap:10px}.stat{padding:14px;min-height:105px}.stat-value{font-size:20px}.project-grid{grid-template-columns:1fr}.notes-grid{grid-template-columns:1fr 1fr}.section-card{padding:16px}.table-card{overflow-x:auto}.table{min-width:610px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:68px;background:var(--panel);border-top:1px solid var(--line);z-index:10;justify-content:space-around;padding:7px 5px env(safe-area-inset-bottom)}.mobile-nav button{border:0;background:transparent;color:var(--muted);display:grid;justify-items:center;align-content:center;gap:4px;font-size:9px;min-width:54px}.mobile-nav button.active{color:var(--accent)}.mobile-nav svg{width:18px;height:18px}.money-hero{padding:18px}.money-hero .big{font-size:25px}}
-@media(max-width:390px){.notes-grid{grid-template-columns:1fr}.overview{grid-template-columns:1fr 1fr}.pagehead h1{font-size:22px}.pagehead .primary{font-size:0}.pagehead .primary svg{width:17px;height:17px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life OS — Твоя операционная система жизни</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="app" id="app">
-<aside class="sidebar">
- <div class="brand"><div class="brandmark">L</div><div class="brandname">life<span>os</span></div></div>
- <div class="navlabel">Рабочее пространство</div>
- <nav class="nav" id="sideNav">
-  <button class="navbtn active" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Главная</button>
-  <button class="navbtn" data-page="finance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Финансы</button>
-  <button class="navbtn" data-page="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg>Задачи <span class="navcount" id="taskCount">4</span></button>
-  <button class="navbtn" data-page="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg>Проекты</button>
-  <button class="navbtn" data-page="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>Заметки</button>
- </nav>
- <div class="sidebar-bottom"><div class="side-card"><div class="side-card-title">Небольшой шаг сегодня</div><p>Системность появляется не от идеального плана, а от одного завершённого действия за раз.</p></div>
- <nav class="nav"><button class="navbtn" id="themeSide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>Сменить тему</button><button class="navbtn" id="settingsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"/></svg>Настройки</button></nav>
- <div class="profile"><div class="avatar">Д</div><div><strong>Дмитрий</strong><small>Личное пространство</small></div></div></div>
-</aside>
-<main class="main"><header class="topbar"><div class="crumb">Личное пространство <span style="color:var(--line);padding:0 7px">/</span><b id="crumbPage" style="color:var(--text);font-weight:600">Главная</b></div><div class="top-actions"><button class="searchbtn" id="searchOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Поиск</span><span class="kbd">⌘ K</span></button><button class="iconbtn" id="themeTop" title="Сменить тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></div></header>
- <div class="content" id="view"></div>
-</main>
-</div>
-<nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Главная</button><button data-page="finance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>Финансы</button><button data-page="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg>Задачи</button><button data-page="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h7l2 2h9v10H3z"/></svg>Проекты</button><button data-page="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 3H6v18h14V9zM14 3v6h6"/></svg>Заметки</button></nav>
-<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Новая задача</h2><button class="close" id="modalClose">✕</button></div><form id="modalForm"><div class="form-grid" id="modalFields"></div><div class="form-actions"><button type="button" class="secondary" id="modalCancel">Отмена</button><button type="submit" class="primary">Сохранить</button></div></form></div></div>
-<div class="search-overlay" id="searchOverlay"><div class="searchbox"><input id="searchInput" placeholder="Найти задачу, проект, заметку…"><div class="searchhint">Поиск по демонстрационным данным · Esc, чтобы закрыть</div></div></div><div class="toast" id="toast">Сохранено</div>
-<script>
-const $=s=>document.querySelector(s); const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
-const icons={plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'};
-let state={page:'home',theme:localStorage.getItem('lifeos-theme')||'light',filter:'Все',tasks:[{id:1,title:'Подготовить документы по КАМАЗам',area:'Работа',status:'В работе',date:'Сегодня',project:'Рабочие процессы',done:false},{id:2,title:'Уточнить сроки ремонта автомобиля',area:'Личное',status:'К выполнению',date:'Сегодня',project:'Автомобиль',done:false},{id:3,title:'Сверить расходы за неделю',area:'Личное',status:'К выполнению',date:'Сегодня',project:'Финансовый порядок',done:false},{id:4,title:'Отправить заявку в бухгалтерию',area:'Работа',status:'К выполнению',date:'Завтра',project:'Рабочие процессы',done:false},{id:5,title:'Закончить сборку ПК для продажи',area:'Личное',status:'В работе',date:'28 ноя',project:'Дополнительный доход',done:false}],transactions:[{name:'Заработная плата',cat:'Доход',account:'Основная карта',date:'25 ноя',amount:73000,type:'income'},{name:'Продукты',cat:'Питание',account:'Основная карта',date:'25 ноя',amount:-2450,type:'expense'},{name:'Бензин',cat:'Автомобиль',account:'Основная карта',date:'24 ноя',amount:-3200,type:'expense'},{name:'Перевод на накопления',cat:'Перевод',account:'Накопительный',date:'23 ноя',amount: -10000,type:'transfer'},{name:'Кафе',cat:'Отдых',account:'Основная карта',date:'22 ноя',amount:-1850,type:'expense'}],projects:[{name:'Ремонт квартиры',desc:'Подготовить квартиру к переезду и сделать основные помещения.',progress:32,budget:'500 000 ₽',due:'Март 2027',icon:'⌂'},{name:'Дополнительный доход',desc:'Проверить несколько направлений и найти работающую модель подработки.',progress:18,budget:'30 000 ₽ на тест',due:'Январь 2027',icon:'↗'},{name:'Автомобиль',desc:'Обслуживание, кузовные работы и планирование замены автомобиля.',progress:46,budget:'1 100 000 ₽',due:'Июнь 2027',icon:'◇'},{name:'Профессиональный рост',desc:'Систематизировать рабочие процессы и усилить экспертность.',progress:55,budget:'—',due:'Постоянно',icon:'▤'}],notes:[{title:'Идеи для дополнительного дохода',cat:'Идеи',text:'Проверять спрос небольшими партиями. Сначала тест, затем масштабирование. Не закупать товар без понятной экономики.',date:'26 ноября'},{title:'Рабочие процессы',cat:'Работа',text:'Собрать единый список поручений, фиксировать ответственного, срок и следующий шаг. Раз в день проверять незакрытые вопросы.',date:'24 ноября'},{title:'Мысли на будущее',cat:'Личное',text:'Хочу больше порядка в делах и спокойствия в голове. Лучше регулярно делать небольшие шаги, чем ждать идеального момента.',date:'21 ноября'},{title:'Список покупок для ремонта',cat:'Личное',text:'Составить перечень материалов по комнатам, разделить обязательные работы и то, что можно отложить.',date:'18 ноября'}]};
-const pageNames={home:'Главная',finance:'Финансы',tasks:'Задачи',projects:'Проекты',notes:'Заметки'};
-function applyTheme(){document.documentElement.dataset.theme=state.theme;localStorage.setItem('lifeos-theme',state.theme);$('#themeTop').innerHTML=state.theme==='dark'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>'}
-function setPage(p){state.page=p;render();document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#crumbPage').textContent=pageNames[p]}
-function head(title,sub,action=''){return `<div class="pagehead"><div><div class="eyebrow">ПЯТНИЦА, 27 НОЯБРЯ 2026</div><h1>${title}</h1><div class="subtitle">${sub}</div></div>${action}</div>`}
-function taskRows(items){if(!items.length)return '<div class="empty">Задач пока нет. Можно выдохнуть.</div>';return items.map(t=>`<div class="task"><button class="check ${t.done?'done':''}" data-check="${t.id}">${t.done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"/></svg>':''}</button><div class="task-info"><div class="task-title ${t.done?'completed':''}">${t.title}</div><div class="task-meta">${t.date} · ${t.project||'Без проекта'}</div></div><span class="tag ${t.area==='Работа'?'work':'personal'}">${t.area}</span></div>`).join('')}
-function projectMini(p){return `<div class="project-mini"><div class="project-row"><span>${p.name}</span><small>${p.progress}%</small></div><div class="progress"><span style="width:${p.progress}%"></span></div></div>`}
-function home(){let open=state.tasks.filter(t=>!t.done);return `${head('Добрый день, Дмитрий','Пятница — хороший день, чтобы спокойно закрыть важное.',`<button class="primary" data-add="task">${icons.plus} Добавить задачу</button>`)}<div class="grid overview"><div class="card stat"><div class="stat-top">Задачи на сегодня <span class="stat-icon">☑</span></div><div class="stat-value">${state.tasks.filter(t=>t.date==='Сегодня'&&!t.done).length}</div><div class="stat-foot">${state.tasks.filter(t=>t.date==='Сегодня'&&t.done).length} выполнено сегодня</div></div><div class="card stat"><div class="stat-top">Баланс счетов <span class="stat-icon">₽</span></div><div class="stat-value">184 250 ₽</div><div class="stat-foot"><span class="positive">+73 000 ₽</span> · поступления за месяц</div></div><div class="card stat"><div class="stat-top">Активные проекты <span class="stat-icon">▧</span></div><div class="stat-value">${state.projects.length}</div><div class="stat-foot">2 требуют внимания</div></div><div class="card stat"><div class="stat-top">Расходы за месяц <span class="stat-icon">↘</span></div><div class="stat-value">32 840 ₽</div><div class="stat-foot">В пределах запланированного</div></div></div><div class="grid dashboard-grid"><section class="card section-card"><div class="section-head"><h3>Фокус на сегодня</h3><button class="subtle-link" data-go="tasks">Все задачи ${icons.arrow}</button></div><div class="task-list">${taskRows(state.tasks.filter(t=>t.date==='Сегодня'))}</div></section><section class="card section-card"><div class="section-head"><h3>Активные проекты</h3><button class="subtle-link" data-go="projects">Все проекты ${icons.arrow}</button></div>${state.projects.slice(0,3).map(projectMini).join('')}</section></div><div class="grid bottom-grid"><section class="card section-card"><div class="section-head"><h3>Последние операции</h3><button class="subtle-link" data-go="finance">Все операции ${icons.arrow}</button></div>${state.transactions.slice(0,3).map(t=>`<div class="activity"><div class="activity-dot" style="background:${t.type==='income'?'var(--accent)':t.type==='transfer'?'var(--blue)':'var(--red)'}"></div><div style="flex:1"><strong>${t.name}</strong><small>${t.cat} · ${t.date}</small></div><b class="amount ${t.type==='income'?'income':t.type==='expense'?'expense':''}">${t.amount>0?'+':''}${money(t.amount)}</b></div>`).join('')}</section><section class="card section-card"><div class="section-head"><h3>Ближайшее</h3><span class="muted" style="font-size:10px">План</span></div><div class="event"><div class="event-date"><b>28</b><small>НОЯ</small></div><div class="event-info">Закончить сборку ПК<small>Суббота · Личный проект</small></div></div><div class="event"><div class="event-date"><b>30</b><small>НОЯ</small></div><div class="event-info">Подвести итоги месяца<small>Понедельник · Финансы</small></div></div><div class="event"><div class="event-date"><b>02</b><small>ДЕК</small></div><div class="event-info">Проверить этапы ремонта<small>Среда · Проект</small></div></div></section></div>`}
-function finance(){return `${head('Финансы','Понятная картина доходов, расходов и накоплений.',`<button class="primary" data-add="transaction">${icons.plus} Добавить операцию</button>`)}<div class="card money-hero"><div><div class="hero-label">Общий баланс</div><div class="big">184 250 ₽</div><p>На всех счетах · обновлено сегодня</p></div><div style="text-align:right"><span class="tag personal">Финансовый порядок</span><div style="font-size:11px;color:var(--muted);margin-top:12px">Цель накоплений</div><b style="font:700 17px Manrope">250 000 ₽</b><div class="progress" style="width:140px"><span style="width:42%"></span></div></div></div><div class="grid overview"><div class="card stat"><div class="stat-top">Доходы за месяц</div><div class="stat-value">73 000 ₽</div><div class="stat-foot positive">↑ Основной доход</div></div><div class="card stat"><div class="stat-top">Расходы за месяц</div><div class="stat-value">32 840 ₽</div><div class="stat-foot">45% от доходов</div></div><div class="card stat"><div class="stat-top">Остаток месяца</div><div class="stat-value">40 160 ₽</div><div class="stat-foot positive">Положительный баланс</div></div><div class="card stat"><div class="stat-top">Накопления</div><div class="stat-value">76 000 ₽</div><div class="stat-foot">30% от цели</div></div></div><div class="grid money-split"><section class="card section-card"><div class="section-head"><h3>Последние операции</h3><button class="subtle-link">История</button></div><div class="table-card" style="border:0"><table class="table"><thead><tr><th>ОПЕРАЦИЯ</th><th>КАТЕГОРИЯ</th><th>ДАТА</th><th style="text-align:right">СУММА</th></tr></thead><tbody>${state.transactions.map(t=>`<tr><td><b>${t.name}</b><div class="muted" style="font-size:9px;margin-top:3px">${t.account}</div></td><td>${t.cat}</td><td class="muted">${t.date}</td><td style="text-align:right" class="amount ${t.type==='income'?'income':t.type==='expense'?'expense':''}">${t.amount>0?'+':''}${money(t.amount)}</td></tr>`).join('')}</tbody></table></div></section><section class="card section-card"><div class="section-head"><h3>Счета</h3><button class="subtle-link">Управление</button></div><div class="account"><div class="account-icon">▣</div><div class="account-info">Основная карта<small>Основные расходы</small></div><div class="account-balance">108 250 ₽</div></div><div class="account"><div class="account-icon">◫</div><div class="account-info">Накопительный<small>Резерв и цели</small></div><div class="account-balance">76 000 ₽</div></div><div class="section-head" style="margin:20px 0 12px"><h3>Расходы по категориям</h3><span class="muted" style="font-size:10px">Ноябрь</span></div><div class="bar-row"><span>Питание</span><div class="bar-bg"><span style="width:78%"></span></div><b>12 400 ₽</b></div><div class="bar-row"><span>Автомобиль</span><div class="bar-bg"><span style="width:52%"></span></div><b>8 200 ₽</b></div><div class="bar-row"><span>Дом</span><div class="bar-bg"><span style="width:35%"></span></div><b>5 600 ₽</b></div><div class="bar-row"><span>Отдых</span><div class="bar-bg"><span style="width:24%"></span></div><b>3 800 ₽</b></div></section></div>`}
-function tasks(){let filtered=state.tasks.filter(t=>state.filter==='Все'||(state.filter==='Готово'?t.done:state.filter==='Открытые'?!t.done:t.area===state.filter));return `${head('Задачи','Один список для работы и личной жизни — без дублирования.',`<button class="primary" data-add="task">${icons.plus} Новая задача</button>`)}<div class="toolbar">${['Все','Открытые','Работа','Личное','Готово'].map(f=>`<button class="filter ${state.filter===f?'active':''}" data-filter="${f}">${f}</button>`).join('')}<span class="spacer"></span><button class="secondary">По сроку ↓</button></div><section class="card table-card"><table class="table"><thead><tr><th>ЗАДАЧА</th><th>ОБЛАСТЬ</th><th>ПРОЕКТ</th><th>СРОК</th><th>СТАТУС</th></tr></thead><tbody>${filtered.map(t=>`<tr><td><div style="display:flex;align-items:center;gap:9px"><button class="check ${t.done?'done':''}" data-check="${t.id}">${t.done?'✓':''}</button><b style="${t.done?'text-decoration:line-through;color:var(--muted)':''}">${t.title}</b></div></td><td><span class="tag ${t.area==='Работа'?'work':'personal'}">${t.area}</span></td><td class="muted">${t.project||'—'}</td><td>${t.date}</td><td><span class="tag ${t.done?'personal':t.status==='В работе'?'warning':'work'}">${t.done?'Готово':t.status}</span></td></tr>`).join('')}</tbody></table>${filtered.length?'':'<div class="empty">Задач в этом представлении нет.</div>'}</section>`}
-function projects(){return `${head('Проекты','Большие результаты, разбитые на понятные следующие шаги.',`<button class="primary" data-add="project">${icons.plus} Новый проект</button>`)}<div class="grid project-grid">${state.projects.map((p,i)=>`<article class="card project-card"><div class="project-card-top"><div class="project-icon">${p.icon}</div><span class="tag ${p.progress>40?'personal':'warning'}">${p.progress>40?'В процессе':'На старте'}</span></div><h3>${p.name}</h3><p>${p.desc}</p><div class="progress" style="margin-top:18px"><span style="width:${p.progress}%"></span></div><div class="project-stats"><span>${p.progress}% выполнено</span><span>${p.due}</span></div><div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:flex;justify-content:space-between;font-size:10px;color:var(--muted)"><span>Бюджет / ориентир</span><b style="color:var(--text)">${p.budget}</b></div></article>`).join('')}</div>`}
-function notes(){return `${head('Заметки','Мысли и информация, которые важно не потерять.',`<button class="primary" data-add="note">${icons.plus} Новая заметка</button>`)}<div class="toolbar"><button class="filter active">Все заметки</button><button class="filter">Работа</button><button class="filter">Личное</button><button class="filter">Идеи</button></div><div class="grid notes-grid">${state.notes.map(n=>`<article class="card note"><span class="tag ${n.cat==='Работа'?'work':n.cat==='Идеи'?'warning':'personal'}" style="width:max-content">${n.cat}</span><h3>${n.title}</h3><p>${n.text}</p><div class="note-foot"><span>${n.date}</span><span>Открыть ↗</span></div></article>`).join('')}</div>`}
-function render(){const pages={home,finance,tasks,projects,notes};$('#view').innerHTML=pages[state.page]();$('#taskCount').textContent=state.tasks.filter(t=>!t.done).length;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===state.page));}
-function toast(msg='Сохранено'){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
-function openModal(type){const cfg={task:{title:'Новая задача',fields:[['Название','title','text','Например, согласовать документы'],['Область','area','select',['Работа','Личное']],['Срок','date','select',['Сегодня','Завтра','На этой неделе','Без срока']],['Проект','project','text','Название проекта']]},transaction:{title:'Новая операция',fields:[['Название','name','text','Например, продукты'],['Тип','type','select',['Расход','Доход','Перевод']],['Категория','cat','text','Например, питание'],['Сумма, ₽','amount','number','0'],['Счёт','account','select',['Основная карта','Накопительный','Наличные']]]},project:{title:'Новый проект',fields:[['Название','name','text','Название проекта'],['Описание','desc','text','К чему хотим прийти'],['Бюджет','budget','text','Например, 100 000 ₽'],['Срок','due','text','Например, февраль 2027']]},note:{title:'Новая заметка',fields:[['Заголовок','title','text','О чём заметка'],['Категория','cat','select',['Работа','Личное','Идеи']],['Текст','text','textarea','Запишите мысль…']]}}[type];$('#modalTitle').textContent=cfg.title;$('#modalFields').innerHTML=cfg.fields.map(([label,name,kind,placeholder])=>`<div class="field"><label>${label}</label>${kind==='select'?`<select name="${name}">${placeholder.map(v=>`<option>${v}</option>`).join('')}</select>`:kind==='textarea'?`<textarea name="${name}" placeholder="${placeholder}"></textarea>`:`<input name="${name}" type="${kind}" placeholder="${placeholder}" ${name==='amount'?'min="1"':''} required>`}</div>`).join('');$('#modalForm').dataset.type=type;$('#modalBackdrop').classList.add('show')}
-function closeModal(){$('#modalBackdrop').classList.remove('show')}
-$('#modalForm').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const type=e.target.dataset.type;if(type==='task')state.tasks.unshift({id:Date.now(),title:d.title,area:d.area,status:'К выполнению',date:d.date,project:d.project,done:false});if(type==='transaction'){let n=Number(d.amount)||0;let typ=d.type==='Доход'?'income':d.type==='Перевод'?'transfer':'expense';state.transactions.unshift({name:d.name,cat:d.cat,account:d.account,date:'Сегодня',amount:typ==='income'?n:-n,type:typ})}if(type==='project')state.projects.unshift({name:d.name,desc:d.desc,progress:0,budget:d.budget||'—',due:d.due||'Без срока',icon:'✦'});if(type==='note')state.notes.unshift({title:d.title,cat:d.cat,text:d.text,date:'Сегодня'});closeModal();render();toast('Добавлено в Life OS')});
-document.addEventListener('click',e=>{const nav=e.target.closest('[data-page]');if(nav)setPage(nav.dataset.page);const go=e.target.closest('[data-go]');if(go)setPage(go.dataset.go);const add=e.target.closest('[data-add]');if(add)openModal(add.dataset.add);const check=e.target.closest('[data-check]');if(check){const t=state.tasks.find(x=>x.id===Number(check.dataset.check));if(t)t.done=!t.done;render();toast(t.done?'Задача выполнена':'Задача возвращена в работу')}const f=e.target.closest('[data-filter]');if(f){state.filter=f.dataset.filter;render()} });
-function toggleTheme(){state.theme=state.theme==='light'?'dark':'light';applyTheme();toast(state.theme==='dark'?'Тёмная тема':'Светлая тема')};$('#themeTop').onclick=toggleTheme;$('#themeSide').onclick=toggleTheme;$('#modalClose').onclick=closeModal;$('#modalCancel').onclick=closeModal;$('#modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});$('#settingsBtn').onclick=()=>toast('Настройки аккаунта появятся на этапе подключения Firebase');
-$('#searchOpen').onclick=()=>{$('#searchOverlay').classList.add('show');$('#searchInput').focus()};$('#searchOverlay').onclick=e=>{if(e.target.id==='searchOverlay')$('#searchOverlay').classList.remove('show')};$('#searchInput').addEventListener('input',e=>{let q=e.target.value.toLowerCase();if(q.length>1){let matches=[...state.tasks.map(x=>x.title),...state.projects.map(x=>x.name),...state.notes.map(x=>x.title)].filter(x=>x.toLowerCase().includes(q));$('.searchhint').textContent=matches.length?matches.join(' · '):'Ничего не найдено'}});document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#searchOpen').click()}if(e.key==='Escape'){$('#searchOverlay').classList.remove('show');closeModal()}});
-applyTheme();render();
-</script>
-</body></html>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Life OS</h1>
+                        <span class="logo-version">v1.0</span>
+                    </div>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" title="Свернуть">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Search -->
+            <div class="sidebar-search">
+                <button class="search-trigger" id="searchTrigger">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <span>Поиск</span>
+                    <kbd>⌘K</kbd>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="nav">
+                <div class="nav-section">
+                    <div class="nav-label">Основное</div>
+                    <button class="nav-item active" data-section="dashboard">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                        <span>Главная</span>
+                    </button>
+
+                    <button class="nav-item" data-section="finance">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                        <span>Финансы</span>
+                    </button>
+
+                    <button class="nav-item" data-section="work">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                        <span>Работа</span>
+                        <span class="nav-badge">3</span>
+                    </button>
+
+                    <button class="nav-item" data-section="personal">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span>Личное</span>
+                    </button>
+
+                    <button class="nav-item" data-section="calendar">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <span>Календарь</span>
+                    </button>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-label">Быстрый доступ</div>
+                    <button class="nav-item" data-section="notes">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        <span>Заметки</span>
+                    </button>
+
+                    <button class="nav-item" data-section="habits">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                        </svg>
+                        <span>Привычки</span>
+                    </button>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-label">Система</div>
+                    <button class="nav-item" data-section="settings">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                        <span>Настройки</span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- User Profile -->
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">А</div>
+                    <div class="user-info">
+                        <div class="user-name">Александр</div>
+                        <div class="user-status">В сети</div>
+                    </div>
+                    <button class="user-menu" id="userMenu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="1"/>
+                            <circle cx="12" cy="5" r="1"/>
+                            <circle cx="12" cy="19" r="1"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="breadcrumbs">
+                    <span class="breadcrumb-item" id="breadcrumbSection">Главная</span>
+                </div>
+                <div class="topbar-actions">
+                    <button class="topbar-btn" id="themeToggle" title="Сменить тему">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/>
+                            <line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/>
+                            <line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+                    <button class="topbar-btn" id="notificationsBtn" title="Уведомления">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <button class="topbar-btn primary" id="quickAddBtn" title="Быстрое добавление">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        <span>Создать</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content-wrapper">
+                <!-- Dashboard -->
+                <section id="dashboard" class="content-section active">
+                    <div class="section-header">
+                        <div>
+                            <h2>Добро пожаловать 👋</h2>
+                            <p class="section-subtitle" id="currentDate">Суббота, 28 ноября 2026</p>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon finance">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Баланс</div>
+                                <div class="stat-value">₽0</div>
+                                <div class="stat-change positive">+0% к прошлому месяцу</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon work">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Рабочие задачи</div>
+                                <div class="stat-value">0</div>
+                                <div class="stat-change">3 в работе</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon personal">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Личные задачи</div>
+                                <div class="stat-value">0</div>
+                                <div class="stat-change">На сегодня</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon habits">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Привычки</div>
+                                <div class="stat-value">0%</div>
+                                <div class="stat-change">Выполнено сегодня</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Grid -->
+                    <div class="dashboard-grid">
+                        <!-- Recent Activity -->
+                        <div class="card large">
+                            <div class="card-header">
+                                <h3>Последняя активность</h3>
+                                <button class="btn-text">Все</button>
+                            </div>
+                            <div class="card-content">
+                                <div class="activity-list" id="activityList">
+                                    <div class="empty-state">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <polyline points="12 6 12 12 16 14"/>
+                                        </svg>
+                                        <p>Пока нет активности</p>
+                                        <p class="empty-hint">Начните добавлять задачи и транзакции</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Быстрые действия</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="quick-actions">
+                                    <button class="quick-action" data-action="add-transaction">
+                                        <div class="quick-action-icon income">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                            </svg>
+                                        </div>
+                                        <span>Доход</span>
+                                    </button>
+                                    <button class="quick-action" data-action="add-expense">
+                                        <div class="quick-action-icon expense">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <line x1="5" y1="12" x2="19" y2="12"/>
+                                            </svg>
+                                        </div>
+                                        <span>Расход</span>
+                                    </button>
+                                    <button class="quick-action" data-action="add-work-task">
+                                        <div class="quick-action-icon work">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                                            </svg>
+                                        </div>
+                                        <span>Рабочая задача</span>
+                                    </button>
+                                    <button class="quick-action" data-action="add-personal-task">
+                                        <div class="quick-action-icon personal">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                <circle cx="12" cy="7" r="4"/>
+                                            </svg>
+                                        </div>
+                                        <span>Личная задача</span>
+                                    </button>
+                                    <button class="quick-action" data-action="add-note">
+                                        <div class="quick-action-icon note">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                                <polyline points="14 2 14 8 20 8"/>
+                                            </svg>
+                                        </div>
+                                        <span>Заметка</span>
+                                    </button>
+                                    <button class="quick-action" data-action="add-habit">
+                                        <div class="quick-action-icon habit">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                                            </svg>
+                                        </div>
+                                        <span>Привычка</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Today's Focus -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Фокус на сегодня</h3>
+                                <span class="card-badge">3 задачи</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="focus-list" id="focusList">
+                                    <div class="empty-state small">
+                                        <p>Нет задач на сегодня</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Finance Section -->
+                <section id="finance" class="content-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Финансы 💰</h2>
+                            <p class="section-subtitle">Управляйте доходами и расходами</p>
+                        </div>
+                        <div class="section-actions">
+                            <button class="btn btn-ghost" id="exportFinance">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Экспорт
+                            </button>
+                            <button class="btn btn-primary" id="addTransaction">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Транзакция
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Finance Summary -->
+                    <div class="finance-summary">
+                        <div class="summary-card income">
+                            <div class="summary-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                                    <polyline points="17 6 23 6 23 12"/>
+                                </svg>
+                            </div>
+                            <div class="summary-info">
+                                <div class="summary-label">Доходы</div>
+                                <div class="summary-value">₽0</div>
+                            </div>
+                        </div>
+                        <div class="summary-card expense">
+                            <div class="summary-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/>
+                                    <polyline points="17 18 23 18 23 12"/>
+                                </svg>
+                            </div>
+                            <div class="summary-info">
+                                <div class="summary-label">Расходы</div>
+                                <div class="summary-value">₽0</div>
+                            </div>
+                        </div>
+                        <div class="summary-card balance">
+                            <div class="summary-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div class="summary-info">
+                                <div class="summary-label">Баланс</div>
+                                <div class="summary-value">₽0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Finance Chart Placeholder -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Динамика за месяц</h3>
+                            <div class="card-tabs">
+                                <button class="tab active">Месяц</button>
+                                <button class="tab">Год</button>
+                                <button class="tab">Всё время</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="chart-placeholder">
+                                <svg viewBox="0 0 400 150" class="chart-svg">
+                                    <path d="M 0 100 Q 50 80 100 90 T 200 70 T 300 85 T 400 60" 
+                                          fill="none" stroke="var(--accent)" stroke-width="2"/>
+                                    <path d="M 0 100 Q 50 80 100 90 T 200 70 T 300 85 T 400 60 L 400 150 L 0 150 Z" 
+                                          fill="url(#gradient)" opacity="0.2"/>
+                                    <defs>
+                                        <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" style="stop-color:var(--accent);stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:var(--accent);stop-opacity:0" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transactions List -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Транзакции</h3>
+                            <div class="card-filters">
+                                <select class="filter-select" id="financeFilter">
+                                    <option value="all">Все</option>
+                                    <option value="income">Доходы</option>
+                                    <option value="expense">Расходы</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="transactions-list" id="transactionsList">
+                                <div class="empty-state">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <line x1="12" y1="1" x2="12" y2="23"/>
+                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                    </svg>
+                                    <p>Нет транзакций</p>
+                                    <p class="empty-hint">Добавьте первую транзакцию, чтобы начать учёт</p>
+                                    <button class="btn btn-primary" onclick="document.getElementById('addTransaction').click()">
+                                        Добавить транзакцию
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Work Section -->
+                <section id="work" class="content-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Работа 💼</h2>
+                            <p class="section-subtitle">Задачи и проекты</p>
+                        </div>
+                        <div class="section-actions">
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="board" title="Доска">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="7" height="7"/>
+                                        <rect x="14" y="3" width="7" height="7"/>
+                                        <rect x="14" y="14" width="7" height="7"/>
+                                        <rect x="3" y="14" width="7" height="7"/>
+                                    </svg>
+                                </button>
+                                <button class="view-btn" data-view="list" title="Список">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="8" y1="6" x2="21" y2="6"/>
+                                        <line x1="8" y1="12" x2="21" y2="12"/>
+                                        <line x1="8" y1="18" x2="21" y2="18"/>
+                                        <line x1="3" y1="6" x2="3.01" y2="6"/>
+                                        <line x1="3" y1="12" x2="3.01" y2="12"/>
+                                        <line x1="3" y1="18" x2="3.01" y2="18"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <button class="btn btn-primary" id="addWorkTask">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Задача
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kanban Board -->
+                    <div class="tasks-container">
+                        <div class="task-column" data-status="todo">
+                            <div class="column-header">
+                                <div class="column-title">
+                                    <span class="status-dot todo"></span>
+                                    <h3>К выполнению</h3>
+                                </div>
+                                <span class="task-count">0</span>
+                            </div>
+                            <div class="task-list" id="todoTasks"></div>
+                            <button class="add-task-inline">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Добавить задачу
+                            </button>
+                        </div>
+
+                        <div class="task-column" data-status="in-progress">
+                            <div class="column-header">
+                                <div class="column-title">
+                                    <span class="status-dot in-progress"></span>
+                                    <h3>В процессе</h3>
+                                </div>
+                                <span class="task-count">0</span>
+                            </div>
+                            <div class="task-list" id="inProgressTasks"></div>
+                            <button class="add-task-inline">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Добавить задачу
+                            </button>
+                        </div>
+
+                        <div class="task-column" data-status="done">
+                            <div class="column-header">
+                                <div class="column-title">
+                                    <span class="status-dot done"></span>
+                                    <h3>Готово</h3>
+                                </div>
+                                <span class="task-count">0</span>
+                            </div>
+                            <div class="task-list" id="doneTasks"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Personal Section -->
+                <section id="personal" class="content-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Личное 🌱</h2>
+                            <p class="section-subtitle">Развитие и самосовершенствование</p>
+                        </div>
+                        <div class="section-actions">
+                            <button class="btn btn-primary" id="addPersonalTask">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Задача
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="personal-grid">
+                        <!-- Today's Tasks -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Задачи на сегодня</h3>
+                                <span class="card-badge" id="todayTasksCount">0</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="task-list-vertical" id="personalTasks"></div>
+                            </div>
+                        </div>
+
+                        <!-- Habits -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Привычки</h3>
+                                <button class="btn-icon" id="addHabit" title="Добавить привычку">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"/>
+                                        <line x1="5" y1="12" x2="19" y2="12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="card-content">
+                                <div class="habits-list" id="habitsList">
+                                    <div class="empty-state small">
+                                        <p>Нет привычек</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Goals -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Цели</h3>
+                                <button class="btn-icon" id="addGoal" title="Добавить цель">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"/>
+                                        <line x1="5" y1="12" x2="19" y2="12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="card-content">
+                                <div class="goals-list" id="goalsList">
+                                    <div class="empty-state small">
+                                        <p>Нет целей</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Быстрые заметки</h3>
+                                <button class="btn-icon" id="addNote" title="Добавить заметку">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"/>
+                                        <line x1="5" y1="12" x2="19" y2="12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="card-content">
+                                <div class="notes-list" id="notesList">
+                                    <div class="empty-state small">
+                                        <p>Нет заметок</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Calendar Section -->
+                <section id="calendar" class="content-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Календарь 📅</h2>
+                            <p class="section-subtitle" id="calendarMonth">Ноябрь 2026</p>
+                        </div>
+                        <div class="section-actions">
+                            <div class="calendar-nav">
+                                <button class="btn-icon" id="prevMonth">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="15 18 9 12 15 6"/>
+                                    </svg>
+                                </button>
+                                <button class="btn btn-ghost" id="todayBtn">Сегодня</button>
+                                <button class="btn-icon" id="nextMonth">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="9 18 15 12 9 6"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <button class="btn btn-primary" id="addEvent">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Событие
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-container">
+                        <div class="calendar-grid">
+                            <div class="calendar-header">
+                                <div>Пн</div>
+                                <div>Вт</div>
+                                <div>Ср</div>
+                                <div>Чт</div>
+                                <div>Пт</div>
+                                <div>Сб</div>
+                                <div>Вс</div>
+                            </div>
+                            <div class="calendar-body" id="calendarBody">
+                                <!-- Calendar days will be generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Notes Section -->
+                <section id="notes" class="content-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Заметки 📝</h2>
+                            <p class="section-subtitle">Ваши мысли и идеи</p>
+                        </div>
+                        <div class="section-actions">
+                            <button class="btn btn-primary" id="addNoteBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Новая заметка
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="notes-grid" id="notesGrid">
+                        <div class="note-card new">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            <span>Создать заметку</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Habits Section -->
+                <section id="habits" class="content-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Привычки ⚡</h2>
+                            <p class="section-subtitle">Формируйте полезные привычки</p>
+                        </div>
+                        <div class="section-actions">
+                            <button class="btn btn-primary" id="addHabitBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Новая привычка
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="habits-grid" id="habitsGrid">
+                        <div class="empty-state large">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                            </svg>
+                            <p>Нет привычек</p>
+                            <p class="empty-hint">Создайте первую привычку и отслеживайте прогресс</p>
+                            <button class="btn btn-primary" onclick="document.getElementById('addHabitBtn').click()">
+                                Создать привычку
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="content-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Настройки ⚙️</h2>
+                            <p class="section-subtitle">Персонализируйте Life OS под себя</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <!-- Profile -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Профиль</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="settings-profile">
+                                    <div class="profile-avatar">А</div>
+                                    <div class="profile-info">
+                                        <input type="text" class="profile-name" value="Александр" placeholder="Ваше имя">
+                                        <input type="email" class="profile-email" value="user@example.com" placeholder="Email">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Appearance -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Внешний вид</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="settings-item">
+                                    <div>
+                                        <div class="settings-label">Тема</div>
+                                        <div class="settings-description">Выберите светлую или тёмную тему</div>
+                                    </div>
+                                    <div class="theme-selector">
+                                        <button class="theme-option active" data-theme="light">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <circle cx="12" cy="12" r="5"/>
+                                                <line x1="12" y1="1" x2="12" y2="3"/>
+                                                <line x1="12" y1="21" x2="12" y2="23"/>
+                                            </svg>
+                                            Светлая
+                                        </button>
+                                        <button class="theme-option" data-theme="dark">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                                            </svg>
+                                            Тёмная
+                                        </button>
+                                        <button class="theme-option" data-theme="auto">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                                <line x1="8" y1="21" x2="16" y2="21"/>
+                                                <line x1="12" y1="17" x2="12" y2="21"/>
+                                            </svg>
+                                            Авто
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="settings-item">
+                                    <div>
+                                        <div class="settings-label">Акцентный цвет</div>
+                                        <div class="settings-description">Цвет кнопок и активных элементов</div>
+                                    </div>
+                                    <div class="color-selector">
+                                        <button class="color-option active" data-color="#007AFF" style="background:#007AFF"></button>
+                                        <button class="color-option" data-color="#34C759" style="background:#34C759"></button>
+                                        <button class="color-option" data-color="#FF9500" style="background:#FF9500"></button>
+                                        <button class="color-option" data-color="#FF2D55" style="background:#FF2D55"></button>
+                                        <button class="color-option" data-color="#AF52DE" style="background:#AF52DE"></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Данные</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="settings-item">
+                                    <div>
+                                        <div class="settings-label">Экспорт данных</div>
+                                        <div class="settings-description">Скачать все данные в JSON формате</div>
+                                    </div>
+                                    <button class="btn btn-ghost">Экспортировать</button>
+                                </div>
+                                <div class="settings-item">
+                                    <div>
+                                        <div class="settings-label">Импорт данных</div>
+                                        <div class="settings-description">Загрузить данные из файла</div>
+                                    </div>
+                                    <button class="btn btn-ghost">Импортировать</button>
+                                </div>
+                                <div class="settings-item danger">
+                                    <div>
+                                        <div class="settings-label">Удалить все данные</div>
+                                        <div class="settings-description">Это действие нельзя отменить</div>
+                                    </div>
+                                    <button class="btn btn-danger">Удалить</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- About -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>О приложении</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="about-info">
+                                    <div class="about-item">
+                                        <span>Версия</span>
+                                        <span>1.0.0</span>
+                                    </div>
+                                    <div class="about-item">
+                                        <span>Сборка</span>
+                                        <span>2026.11.28</span>
+                                    </div>
+                                    <div class="about-item">
+                                        <span>База данных</span>
+                                        <span>Firebase</span>
+                                    </div>
+                                    <div class="about-item">
+                                        <span>Хранилище</span>
+                                        <span>GitHub</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Command Palette -->
+    <div class="command-palette" id="commandPalette">
+        <div class="command-palette-content">
+            <div class="command-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="commandInput" placeholder="Введите команду или поиск..." autocomplete="off">
+                <kbd>ESC</kbd>
+            </div>
+            <div class="command-results" id="commandResults">
+                <div class="command-group">
+                    <div class="command-group-title">Действия</div>
+                    <button class="command-item" data-action="add-transaction">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                        <span>Добавить транзакцию</span>
+                        <kbd>⌘T</kbd>
+                    </button>
+                    <button class="command-item" data-action="add-work-task">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                        <span>Новая рабочая задача</span>
+                        <kbd>⌘W</kbd>
+                    </button>
+                    <button class="command-item" data-action="add-personal-task">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span>Новая личная задача</span>
+                        <kbd>⌘P</kbd>
+                    </button>
+                    <button class="command-item" data-action="add-note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        <span>Новая заметка</span>
+                        <kbd>⌘N</kbd>
+                    </button>
+                </div>
+                <div class="command-group">
+                    <div class="command-group-title">Перейти к</div>
+                    <button class="command-item" data-section="dashboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                        <span>Главная</span>
+                    </button>
+                    <button class="command-item" data-section="finance">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                        <span>Финансы</span>
+                    </button>
+                    <button class="command-item" data-section="work">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                        <span>Работа</span>
+                    </button>
+                    <button class="command-item" data-section="personal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span>Личное</span>
+                    </button>
+                    <button class="command-item" data-section="calendar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <span>Календарь</span>
+                    </button>
+                    <button class="command-item" data-section="settings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                        <span>Настройки</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Add Modal -->
+    <div class="modal" id="quickAddModal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3>Быстрое создание</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="quick-add-options">
+                    <button class="quick-add-option" data-type="transaction">
+                        <div class="quick-add-icon income">💰</div>
+                        <div class="quick-add-info">
+                            <div class="quick-add-title">Транзакция</div>
+                            <div class="quick-add-desc">Доход или расход</div>
+                        </div>
+                    </button>
+                    <button class="quick-add-option" data-type="work-task">
+                        <div class="quick-add-icon work">💼</div>
+                        <div class="quick-add-info">
+                            <div class="quick-add-title">Рабочая задача</div>
+                            <div class="quick-add-desc">Задача по работе</div>
+                        </div>
+                    </button>
+                    <button class="quick-add-option" data-type="personal-task">
+                        <div class="quick-add-icon personal">🌱</div>
+                        <div class="quick-add-info">
+                            <div class="quick-add-title">Личная задача</div>
+                            <div class="quick-add-desc">Личные дела</div>
+                        </div>
+                    </button>
+                    <button class="quick-add-option" data-type="note">
+                        <div class="quick-add-icon note">📝</div>
+                        <div class="quick-add-info">
+                            <div class="quick-add-title">Заметка</div>
+                            <div class="quick-add-desc">Быстрая запись</div>
+                        </div>
+                    </button>
+                    <button class="quick-add-option" data-type="habit">
+                        <div class="quick-add-icon habit">⚡</div>
+                        <div class="quick-add-info">
+                            <div class="quick-add-title">Привычка</div>
+                            <div class="quick-add-desc">Новая привычка</div>
+                        </div>
+                    </button>
+                    <button class="quick-add-option" data-type="event">
+                        <div class="quick-add-icon event">📅</div>
+                        <div class="quick-add-info">
+                            <div class="quick-add-title">Событие</div>
+                            <div class="quick-add-desc">Добавить в календарь</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Modal -->
+    <div class="modal" id="transactionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Новая транзакция</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label>Тип</label>
+                    <div class="type-selector">
+                        <button type="button" class="type-btn active" data-type="income">
+                            <span>↓</span> Доход
+                        </button>
+                        <button type="button" class="type-btn" data-type="expense">
+                            <span>↑</span> Расход
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Сумма</label>
+                    <div class="input-with-prefix">
+                        <span class="input-prefix">₽</span>
+                        <input type="number" name="amount" step="0.01" placeholder="0.00" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Категория</label>
+                    <select name="category" required>
+                        <option value="">Выберите категорию</option>
+                        <optgroup label="Доходы">
+                            <option value="salary">Зарплата</option>
+                            <option value="freelance">Фриланс</option>
+                            <option value="investment">Инвестиции</option>
+                            <option value="other-income">Другое</option>
+                        </optgroup>
+                        <optgroup label="Расходы">
+                            <option value="food">Еда</option>
+                            <option value="transport">Транспорт</option>
+                            <option value="housing">Жильё</option>
+                            <option value="entertainment">Развлечения</option>
+                            <option value="shopping">Покупки</option>
+                            <option value="health">Здоровье</option>
+                            <option value="education">Образование</option>
+                            <option value="other-expense">Другое</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Описание</label>
+                    <input type="text" name="description" placeholder="Например: Обед в кафе">
+                </div>
+                <div class="form-group">
+                    <label>Дата</label>
+                    <input type="date" name="date" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-ghost modal-cancel">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="taskModalTitle">Новая задача</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label>Название</label>
+                    <input type="text" name="title" placeholder="Что нужно сделать?" required>
+                </div>
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea name="description" placeholder="Подробности задачи..." rows="3"></textarea>
+                </div>
+                <div 
