@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#000000" />
+  <title>Life OS</title>
+  <style>
+    :root {
+      --bg-system: #000000;
+      --bg-secondary-grouped: #1C1C1E;
+      --bg-tertiary-grouped: #2C2C2E;
+      --bg-quaternary: #3A3A3C;
+
+      --material-thick: rgba(28, 28, 30, 0.86);
+      --material-chrome: rgba(22, 22, 24, 0.80);
+      --separator: rgba(84, 84, 88, 0.42);
+
+      --label-primary: #FFFFFF;
+      --label-secondary: rgba(235, 235, 245, 0.60);
+      --label-tertiary: rgba(235, 235, 245, 0.30);
+
+      --sys-blue: #0A84FF;
+      --sys-blue-fill: rgba(10, 132, 255, 0.16);
+      --sys-green: #30D158;
+      --sys-green-fill: rgba(48, 209, 88, 0.16);
+      --sys-orange: #FF9F0A;
+      --sys-orange-fill: rgba(255, 159, 10, 0.16);
+      --sys-red: #FF453A;
+      --sys-red-fill: rgba(255, 69, 58, 0.16);
+      --sys-purple: #BF5AF2;
+      --sys-purple-fill: rgba(191, 90, 242, 0.16);
+      --sys-teal: #64D2FF;
+      --sys-gray: #8E8E93;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --spring-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+      --spring-tap: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background: var(--bg-system);
+      color-scheme: dark;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-system);
+      color: var(--label-primary);
+      min-height: 100dvh;
+      display: flex;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: -0.011em;
+      overflow-x: hidden;
+    }
+
+    .sf-icon {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .sf-icon-sm { width: 15px; height: 15px; }
+    .sf-icon-lg { width: 22px; height: 22px; }
+
+    /* ==================== SIDEBAR (Desktop / iPad) ==================== */
+    .sidebar {
+      width: 252px;
+      height: 100dvh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: #111113;
+      border-right: 0.5px solid var(--separator);
+      padding: calc(22px + var(--safe-top)) 12px calc(16px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+    }
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px 22px;
+    }
+    .app-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--sys-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+    .app-title { font-size: 17px; font-weight: 600; letter-spacing: -0.022em; }
+    .sidebar-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--label-tertiary);
+      padding: 6px 10px;
+      letter-spacing: 0.01em;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--label-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.14s var(--ease-apple), color 0.14s var(--ease-apple);
+      text-align: left;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.06); color: var(--label-primary); }
+    .nav-item.active { background: rgba(255,255,255,0.12); color: var(--label-primary); font-weight: 600; }
+    .nav-item.active .sf-icon { color: var(--sys-blue); }
+    .nav-item-left { display: flex; align-items: center; gap: 10px; }
+    .nav-count { font-size: 13px; color: var(--label-tertiary); font-variant-numeric: tabular-nums; }
+
+    .sidebar-bottom {
+      border-top: 0.5px solid var(--separator);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--label-secondary);
+    }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sys-gray); flex-shrink: 0; }
+    .status-dot.online { background: var(--sys-green); }
+
+    /* ==================== MAIN WORKSPACE ==================== */
+    .main {
+      margin-left: 252px;
+      flex: 1;
+      max-width: 1000px;
+      width: 100%;
+      min-width: 0;
+      padding: calc(28px + var(--safe-top)) 36px calc(110px + var(--safe-bottom));
+    }
+
+    .nav-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .date-subhead {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--label-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+    .large-title {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      line-height: 1.12;
+    }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* ==================== CONTAINERS & GRIDS ==================== */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; }
+    .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .inset-card {
+      background: var(--bg-secondary-grouped);
+      border-radius: 14px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px 8px;
+      gap: 8px;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--label-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .metric-label { font-size: 13px; font-weight: 500; color: var(--label-secondary); }
+    .metric-value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      margin: 4px 0 2px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .metric-foot { font-size: 12px; color: var(--label-tertiary); }
+
+    /* ==================== WEEK STRIP ==================== */
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      background: var(--bg-secondary-grouped);
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 16px;
+    }
+    .day-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 7px 4px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--label-secondary);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.16s var(--spring-tap), background 0.16s var(--ease-apple);
+      touch-action: manipulation;
+    }
+    .day-cell:active { transform: scale(0.92); }
+    .day-cell.today .day-num { color: var(--sys-blue); }
+    .day-cell.active { background: var(--sys-blue); color: #FFFFFF; }
+    .day-cell.active .day-num { color: #FFFFFF; }
+    .day-dow { font-size: 11px; font-weight: 500; margin-bottom: 2px; }
+    .day-num { font-size: 16px; font-weight: 600; color: var(--label-primary); font-variant-numeric: tabular-nums; }
+    .day-indicators { display: flex; gap: 3px; height: 4px; margin-top: 4px; }
+    .ind-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.85; }
+
+    /* ==================== BUTTONS & CONTROLS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--bg-tertiary-grouped);
+      color: var(--label-primary);
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s var(--spring-tap), opacity 0.14s var(--ease-apple);
+      touch-action: manipulation;
+    }
+    .btn:active { transform: scale(0.95); opacity: 0.8; }
+    .btn-blue { background: var(--sys-blue); color: #FFFFFF; font-weight: 600; }
+    .btn-tinted { background: var(--sys-blue-fill); color: var(--sys-blue); font-weight: 600; }
+    .btn-purple { background: var(--sys-purple-fill); color: var(--sys-purple); font-weight: 600; }
+    .btn-red-tinted { background: var(--sys-red-fill); color: var(--sys-red); font-weight: 600; }
+    .btn-sm { height: 28px; padding: 0 11px; font-size: 13px; }
+
+    .text-btn {
+      background: transparent;
+      border: none;
+      color: var(--sys-blue);
+      font-size: 14px;
+      font-weight: 400;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: opacity 0.14s var(--ease-apple);
+    }
+    .text-btn:active { opacity: 0.55; }
+    .text-btn-sm { font-size: 13px; }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-tertiary-grouped);
+      padding: 2px;
+      border-radius: 9px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .seg-option {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--label-primary);
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s var(--ease-apple);
+      touch-action: manipulation;
+    }
+    .seg-option.active {
+      background: #636366;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    }
+
+    .search-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-secondary-grouped);
+      border-radius: 11px;
+      padding: 6px 8px 6px 12px;
+      margin-bottom: 16px;
+    }
+    .search-field input {
+      border: none;
+      background: transparent;
+      padding: 4px 0;
+      height: 28px;
+      font-size: 15px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-tertiary-grouped);
+      border: none;
+      border-radius: 10px;
+      color: var(--label-primary);
+      padding: 10px 12px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+    input::placeholder, textarea::placeholder { color: var(--label-tertiary); }
+    textarea { min-height: 84px; resize: vertical; line-height: 1.4; }
+    select option { background: #1C1C1E; color: #FFFFFF; }
+
+    /* ==================== UITABLEVIEW ROWS ==================== */
+    .table-group {
+      background: var(--bg-secondary-grouped);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .table-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      position: relative;
+      transition: background 0.14s var(--ease-apple);
+      min-width: 0;
+    }
+    .table-row:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 46px;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background: var(--separator);
+    }
+    .table-row.no-indent:not(:last-child)::after { left: 16px; }
+    .table-row:active { background: rgba(255,255,255,0.05); }
+
+    .row-lead { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .check-hit {
+      width: 28px; height: 28px; margin: -4px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; touch-action: manipulation;
+    }
+    .reminder-circle {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 1.75px solid var(--sys-gray);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.18s var(--spring-tap), background 0.18s var(--ease-apple), border-color 0.18s var(--ease-apple);
+    }
+    .reminder-circle.urgent { border-color: var(--sys-red); }
+    .check-hit:active .reminder-circle { transform: scale(0.84); }
+    .reminder-circle.checked { background: var(--sys-blue); border-color: var(--sys-blue); color: #FFFFFF; }
+
+    .row-title { font-size: 15px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .table-row.done .row-title { text-decoration: line-through; color: var(--label-tertiary); }
+    .row-subtitle { font-size: 12px; color: var(--label-secondary); margin-top: 2px; }
+
+    .tag-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .tag-work { background: var(--sys-blue-fill); color: var(--sys-blue); }
+    .tag-personal { background: var(--sys-green-fill); color: var(--sys-green); }
+    .tag-idea { background: var(--sys-orange-fill); color: var(--sys-orange); }
+    .tag-urgent { background: var(--sys-red-fill); color: var(--sys-red); }
+    .tag-date { background: var(--bg-tertiary-grouped); color: var(--label-secondary); }
+
+    .row-trail { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-action {
+      width: 26px; height: 26px; border-radius: 50%; border: none;
+      background: transparent; color: var(--label-tertiary);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .icon-action:hover { background: var(--bg-tertiary-grouped); color: var(--label-primary); }
+
+    /* ==================== CALENDAR GRID IN NOTES ==================== */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .cal-dow { font-size: 11px; font-weight: 600; color: var(--label-tertiary); padding-bottom: 6px; }
+    .cal-day {
+      aspect-ratio: 1;
+      max-height: 44px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--label-primary);
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.14s var(--ease-apple), transform 0.14s var(--spring-tap);
+    }
+    .cal-day:active { transform: scale(0.9); }
+    .cal-day.muted { color: var(--label-tertiary); opacity: 0.45; }
+    .cal-day.today { color: var(--sys-blue); font-weight: 700; }
+    .cal-day.selected { background: var(--sys-blue); color: #FFFFFF; font-weight: 600; }
+    .cal-day.selected.today { color: #FFFFFF; }
+    .cal-dots { display: flex; gap: 3px; height: 4px; }
+    .cal-dot-task { width: 4px; height: 4px; border-radius: 50%; background: var(--sys-orange); }
+    .cal-dot-note { width: 4px; height: 4px; border-radius: 50%; background: var(--sys-green); }
+    .cal-day.selected .cal-dot-task, .cal-day.selected .cal-dot-note { background: #FFFFFF; }
+
+    /* ==================== EISENHOWER MATRIX ==================== */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .quadrant-card {
+      background: var(--bg-secondary-grouped);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      min-height: 190px;
+    }
+    .quadrant-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 0.5px solid var(--separator);
+    }
+    .quadrant-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .quadrant-sub { font-size: 11px; color: var(--label-secondary); }
+    .q-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* ==================== FINANCE CHARTS & CASHBACK ==================== */
+    .accounts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .account-card {
+      background: var(--bg-secondary-grouped);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.16s var(--spring-tap), background 0.16s var(--ease-apple);
+    }
+    .account-card:active { transform: scale(0.97); background: var(--bg-tertiary-grouped); }
+    .account-badge {
+      width: 32px; height: 32px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+    .account-name { font-size: 13px; color: var(--label-secondary); font-weight: 500; }
+    .account-amount { font-size: 20px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 130px;
+      padding-top: 16px;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+    .bar-pair {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+    }
+    .bar-fill {
+      width: 42%;
+      max-width: 14px;
+      border-radius: 4px 4px 2px 2px;
+      min-height: 2px;
+      transition: height 0.3s var(--ease-apple);
+    }
+    .bar-lbl { font-size: 10px; color: var(--label-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+    .limit-item { padding: 12px 16px; position: relative; }
+    .limit-item:not(:last-child)::after {
+      content: ""; position: absolute; left: 16px; right: 0; bottom: 0; height: 0.5px; background: var(--separator);
+    }
+    .limit-meta { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; gap: 8px; }
+    .progress-bar { height: 5px; border-radius: 99px; background: var(--bg-tertiary-grouped); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; transition: width 0.3s var(--ease-apple); }
+
+    .amount-text { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .amt-in { color: var(--sys-green); }
+    .amt-out { color: var(--label-primary); }
+    .amt-trf { color: var(--sys-blue); }
+
+    .cashback-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--sys-green-fill);
+      color: var(--sys-green);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Focus & Habits */
+    .state-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .state-pill {
+      padding: 5px 12px; border-radius: 999px; border: none;
+      background: var(--bg-tertiary-grouped); color: var(--label-secondary);
+      font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer;
+    }
+    .state-pill.active { background: var(--sys-blue-fill); color: var(--sys-blue); font-weight: 600; }
+
+    .habit-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 16px; position: relative;
+    }
+    .habit-row:not(:last-child)::after {
+      content: ""; position: absolute; left: 16px; right: 0; bottom: 0; height: 0.5px; background: var(--separator);
+    }
+    .habit-days { display: flex; gap: 4px; }
+    .habit-day-btn {
+      width: 26px; height: 26px; border-radius: 50%; border: none;
+      background: var(--bg-tertiary-grouped); color: var(--label-secondary);
+      font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .habit-day-btn.active { background: var(--sys-green); color: #000000; }
+
+    /* ==================== GEMINI ASSISTANT ==================== */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 4px 2px 12px;
+    }
+    .chat-msg {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.42;
+      white-space: pre-wrap;
+    }
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--sys-blue);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-msg.ai {
+      align-self: flex-start;
+      background: var(--bg-tertiary-grouped);
+      color: var(--label-primary);
+      border-bottom-left-radius: 4px;
+    }
+
+    /* ==================== VIEWS, SHEETS, HUD & TAB BAR ==================== */
+    .view { display: none; }
+    .view.active { display: block; animation: viewFade 0.22s var(--ease-apple) both; }
+    @keyframes viewFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .sheet-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.58);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 100;
+    }
+    .sheet-overlay.open { display: flex; }
+    .sheet-card {
+      width: 100%; max-width: 450px; background: var(--bg-secondary-grouped);
+      border-radius: 18px; padding: 18px 20px 22px;
+      max-height: 88dvh; overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+      animation: sheetPop 0.28s var(--spring-sheet) both;
+    }
+    @keyframes sheetPop { from { opacity: 0; transform: scale(0.96) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .sheet-title { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 13px; color: var(--label-secondary); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .hud-pill {
+      position: fixed; top: calc(16px + var(--safe-top)); left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--material-thick);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 0.5px solid var(--separator);
+      color: var(--label-primary);
+      padding: 9px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 500;
+      opacity: 0; pointer-events: none;
+      transition: all 0.28s var(--spring-sheet);
+      z-index: 200; white-space: nowrap;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .hud-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .tab-bar {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--material-chrome);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-top: 0.5px solid var(--separator);
+      padding: 6px 4px calc(6px + var(--safe-bottom));
+      justify-content: space-around;
+      z-index: 50;
+    }
+    .tab-item {
+      background: transparent; border: none; color: var(--sys-gray);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10px; font-weight: 500; font-family: inherit;
+      padding: 4px 10px; cursor: pointer; touch-action: manipulation;
+    }
+    .tab-item.active { color: var(--sys-blue); }
+
+    .empty-msg { padding: 16px; text-align: center; font-size: 14px; color: var(--label-tertiary); }
+
+    @media (max-width: 860px) {
+      .sidebar { display: none; }
+      .main {
+        margin-left: 0;
+        padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(96px + var(--safe-bottom)) calc(16px + var(--safe-left));
+      }
+      .grid-3, .grid-2, .grid-2-eq, .matrix-grid { grid-template-columns: 1fr; gap: 12px; }
+      .accounts-grid { grid-template-columns: 1fr; gap: 10px; }
+      .tab-bar { display: flex; }
+    }
+
+    @media (max-width: 520px) {
+      .field-row { grid-template-columns: 1fr; }
+      .sheet-overlay { align-items: flex-end; padding: 0; }
+      .sheet-card {
+        max-width: 100%;
+        border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+        padding: 18px 18px calc(24px + var(--safe-bottom));
+        animation: sheetSlideUp 0.3s var(--spring-sheet) both;
+      }
+      @keyframes sheetSlideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar (Desktop) -->
+  <aside class="sidebar">
+    <div class="app-header">
+      <div class="app-icon">
+        <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </div>
+      <span class="app-title">Life OS</span>
+    </div>
+
+    <div class="sidebar-section-label">Навигация</div>
+    <nav class="nav-list">
+      <button class="nav-item" data-view="tasks" onclick="switchView('tasks')">
+        <span class="nav-item-left">
+          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Задачи</span>
+        </span>
+        <span class="nav-count" id="navTasksCount">0</span>
+      </button>
+      <button class="nav-item" data-view="finance" onclick="switchView('finance')">
+        <span class="nav-item-left">
+          <svg class="sf-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+          <span>Финансы</span>
+        </span>
+      </button>
+      <button class="nav-item active" data-view="today" onclick="switchView('today')">
+        <span class="nav-item-left">
+          <svg class="sf-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <span>Сегодня</span>
+        </span>
+        <span class="nav-count" id="navTodayCount">0</span>
+      </button>
+      <button class="nav-item" data-view="matrix" onclick="switchView('matrix')">
+        <span class="nav-item-left">
+          <svg class="sf-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg>
+          <span>Матрица Эйзенхауэра</span>
+        </span>
+      </button>
+      <button class="nav-item" onclick="openSheet('geminiSheet')">
+        <span class="nav-item-left">
+          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></svg>
+          <span>Gemini AI</span>
+        </span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="status-row">
+        <span class="status-dot" id="syncDot"></span>
+        <span id="syncLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Локально</span>
+      </div>
+      <button class="nav-item" data-view="settings" onclick="switchView('settings')">
+        <span class="nav-item-left">
+          <svg class="sf-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Настройки</span>
+        </span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Bottom Tab Bar (Mobile: 1. Задачи, 2. Финансы, 3. Сегодня, 4. Настройки) -->
+  <nav class="tab-bar" aria-label="Навигация">
+    <button class="tab-item" data-view="tasks" onclick="switchView('tasks')">
+      <svg class="sf-icon sf-icon-lg" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Задачи</span>
+    </button>
+    <button class="tab-item" data-view="finance" onclick="switchView('finance')">
+      <svg class="sf-icon sf-icon-lg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+      <span>Финансы</span>
+    </button>
+    <button class="tab-item active" data-view="today" onclick="switchView('today')">
+      <svg class="sf-icon sf-icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+      <span>Сегодня</span>
+    </button>
+    <button class="tab-item" data-view="settings" onclick="switchView('settings')">
+      <svg class="sf-icon sf-icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Настройки</span>
+    </button>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="main">
+
+    <!-- ==================== 1. TASKS, NOTES & CALENDAR ==================== -->
+    <section id="view-tasks" class="view">
+      <div class="nav-header">
+        <div>
+          <div class="date-subhead" id="tasksDateKicker">Актуальная дата</div>
+          <h1 class="large-title">Задачи</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-purple" onclick="openSheet('geminiSheet')">
+            <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></svg>
+            <span>Gemini</span>
+          </button>
+          <button class="btn" onclick="switchView('matrix')">Матрица</button>
+          <button class="btn btn-blue" onclick="openTaskSheet()">
+            <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Задача</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Week Dates Strip (like Today page) -->
+      <div class="week-strip" id="tasksWeekStrip"></div>
+
+      <!-- Segmented Control: ONLY Работа, Личное, Идеи -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+        <div class="segmented" id="taskFilterSeg">
+          <button class="seg-option active" onclick="setTaskFilter('work', this)">Работа</button>
+          <button class="seg-option" onclick="setTaskFilter('personal', this)">Личное</button>
+          <button class="seg-option" onclick="setTaskFilter('idea', this)">Идеи</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <label style="font-size:13px; color:var(--label-secondary); display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" style="width:auto;" id="filterBySelectedDate" onchange="renderTasks()" /> Только на выбранную дату
+          </label>
+          <label style="font-size:13px; color:var(--label-secondary); display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" style="width:auto;" id="toggleDone" onchange="renderTasks()" /> Выполненные
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div>
+          <div class="section-header"><span class="section-title">Сегодня</span></div>
+          <div class="table-group" id="list-today"></div>
+        </div>
+
+        <div>
+          <div class="section-header"><span class="section-title">На неделю</span></div>
+          <div class="table-group" id="list-week"></div>
+        </div>
+
+        <div>
+          <div class="section-header"><span class="section-title">Бэклог</span></div>
+          <div class="table-group" id="list-backlog"></div>
+        </div>
+
+        <!-- CALENDAR IN NOTES & TASKS -->
+        <div>
+          <div class="section-header">
+            <span class="section-title">Календарь дел и заметок</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button class="btn btn-sm" onclick="changeCalMonth(-1)">‹</button>
+              <span id="calMonthLabel" style="font-size:13px; font-weight:600; min-width:110px; text-align:center;">Декабрь 2026</span>
+              <button class="btn btn-sm" onclick="changeCalMonth(1)">›</button>
+            </div>
+          </div>
+
+          <div class="grid-2-eq">
+            <div class="inset-card">
+              <div class="cal-grid" id="notesCalendarGrid"></div>
+            </div>
+
+            <div class="inset-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <span style="font-size:15px; font-weight:600;" id="selectedCalDateLabel">Выбранная дата</span>
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn btn-sm" onclick="openTaskSheetWithCalDate()">+ Дело</button>
+                    <button class="btn btn-tinted btn-sm" onclick="openCalNoteSheet()">+ Заметка</button>
+                  </div>
+                </div>
+                <div id="calDateItemsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOTES WITH SEARCH & SORT -->
+        <div>
+          <div class="section-header">
+            <span class="section-title">Заметки</span>
+            <button class="text-btn text-btn-sm" onclick="openNoteSheet()">Новая заметка</button>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <input type="search" id="noteSearch" placeholder="Поиск по заметкам..." style="flex:1; min-width:180px;" oninput="renderNotes()" />
+            <select id="noteSort" style="width:auto; min-width:160px;" onchange="renderNotes()">
+              <option value="newest">Сначала новые</option>
+              <option value="oldest">Сначала старые</option>
+              <option value="alpha">По алфавиту (А–Я)</option>
+              <option value="tag">По разделу</option>
+            </select>
+          </div>
+
+          <div class="table-group" id="notesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. FINANCE ==================== -->
+    <section id="view-finance" class="view">
+      <div class="nav-header">
+        <div>
+          <div class="date-subhead" id="finDateKicker">Актуальная дата</div>
+          <h1 class="large-title">Финансы</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-purple" onclick="openSheet('geminiSheet')">
+            <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></svg>
+            <span>Gemini</span>
+          </button>
+          <button class="btn btn-blue" onclick="openTxSheet('expense')">
+            <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Операция</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Accounts -->
+      <div class="accounts-grid">
+        <div class="account-card" onclick="editBalance('card')">
+          <div class="account-badge" style="background:var(--sys-blue-fill); color:var(--sys-blue);">
+            <svg class="sf-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+          </div>
+          <div class="account-name">Карта</div>
+          <div class="account-amount" id="accCard">0 ₽</div>
+        </div>
+        <div class="account-card" onclick="editBalance('cash')">
+          <div class="account-badge" style="background:var(--sys-orange-fill); color:var(--sys-orange);">
+            <svg class="sf-icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </div>
+          <div class="account-name">Наличные</div>
+          <div class="account-amount" id="accCash">0 ₽</div>
+        </div>
+        <div class="account-card" onclick="editGoal()">
+          <div class="account-badge" style="background:var(--sys-green-fill); color:var(--sys-green);">
+            <svg class="sf-icon" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="account-name">Копилка / План</div>
+          <div class="account-amount" id="accSavings" style="color:var(--sys-green);">0 ₽</div>
+          <div class="metric-foot" id="finGoalSub" style="margin-top:2px;">План не задан</div>
+        </div>
+      </div>
+
+      <!-- Period Selector: День, Неделя, Месяц, Год, Период -->
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <div class="segmented" id="finPeriodSeg">
+          <button class="seg-option" data-period="day" onclick="setFinPeriod('day', this)">День</button>
+          <button class="seg-option" data-period="week" onclick="setFinPeriod('week', this)">Неделя</button>
+          <button class="seg-option active" data-period="month" onclick="setFinPeriod('month', this)">Месяц</button>
+          <button class="seg-option" data-period="year" onclick="setFinPeriod('year', this)">Год</button>
+          <button class="seg-option" data-period="custom" onclick="setFinPeriod('custom', this)">Период</button>
+        </div>
+
+        <div id="customPeriodInputs" style="display:none; align-items:center; gap:6px;">
+          <input type="date" id="finStartDate" style="padding:6px 10px; font-size:13px;" onchange="renderFinance()" />
+          <span style="color:var(--label-secondary);">—</span>
+          <input type="date" id="finEndDate" style="padding:6px 10px; font-size:13px;" onchange="renderFinance()" />
+        </div>
+      </div>
+
+      <!-- Period Summary Cards: Доходы, Расходы, Остаток (+/-) -->
+      <div class="grid-3">
+        <div class="inset-card">
+          <div class="metric-label">Доходы</div>
+          <div class="metric-value" id="finPeriodInc" style="color:var(--sys-green);">+0 ₽</div>
+          <div class="metric-foot" id="finPeriodName">За месяц</div>
+        </div>
+        <div class="inset-card">
+          <div class="metric-label">Расходы</div>
+          <div class="metric-value" id="finPeriodExp">−0 ₽</div>
+          <div class="metric-foot">По всем категориям</div>
+        </div>
+        <div class="inset-card">
+          <div class="metric-label">Разница за период</div>
+          <div class="metric-value" id="finPeriodNet">0 ₽</div>
+          <div class="metric-foot" id="finNetSub">Баланс периода</div>
+        </div>
+      </div>
+
+      <!-- Charts: Dynamics + Categories -->
+      <div class="grid-2-eq" style="margin-bottom:16px;">
+        <div class="inset-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="metric-label">График доходов и расходов</span>
+            <span style="font-size:11px; color:var(--label-secondary);">
+              <span style="color:var(--sys-green);">■</span> Доход &nbsp;
+              <span style="color:var(--sys-red);">■</span> Расход
+            </span>
+          </div>
+          <div class="chart-bars" id="finBarChart"></div>
+        </div>
+
+        <div class="inset-card">
+          <div class="metric-label" style="margin-bottom:10px;">Структура расходов по категориям</div>
+          <div id="finCatChart" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Transactions -->
+        <div>
+          <div class="section-header">
+            <span class="section-title">Операции за период</span>
+            <span style="font-size:12px; color:var(--label-secondary);" id="txCountLabel">0</span>
+          </div>
+          <div style="margin-bottom:10px;">
+            <input type="search" id="txSearch" placeholder="Поиск по операциям" oninput="renderFinance()" />
+          </div>
+          <div class="table-group" id="txList"></div>
+        </div>
+
+        <!-- Cashbacks, Bills & Limits -->
+        <div style="display:flex; flex-direction:column; gap:16px; min-width:0;">
+          <!-- CASHBACKS -->
+          <div>
+            <div class="section-header">
+              <span class="section-title">Кэшбэки банков</span>
+              <button class="text-btn text-btn-sm" onclick="openSheet('cashbackSheet')">Добавить</button>
+            </div>
+            <div class="table-group" id="cashbacksList"></div>
+          </div>
+
+          <!-- RECURRING BILLS -->
+          <div>
+            <div class="section-header">
+              <span class="section-title">Регулярные платежи</span>
+              <button class="text-btn text-btn-sm" onclick="openSheet('billSheet')">Добавить</button>
+            </div>
+            <div class="table-group" id="billsList"></div>
+          </div>
+
+          <!-- FINANCIAL PLANS & LIMITS -->
+          <div>
+            <div class="section-header">
+              <span class="section-title">Финансовые планы и лимиты</span>
+              <button class="text-btn text-btn-sm" onclick="addCategoryLimit()">Добавить</button>
+            </div>
+            <div class="table-group" id="limitsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. TODAY (ACTUAL) ==================== -->
+    <section id="view-today" class="view active">
+      <div class="nav-header">
+        <div>
+          <div class="date-subhead" id="todayDateKicker">Актуальная дата</div>
+          <h1 class="large-title">Сегодня</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-purple" onclick="openSheet('geminiSheet')">
+            <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></svg>
+            <span>Gemini</span>
+          </button>
+          <button class="btn" onclick="switchView('matrix')">Матрица</button>
+          <button class="btn" onclick="openTaskSheet()">
+            <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Задача</span>
+          </button>
+          <button class="btn btn-blue" onclick="openTxSheet('expense')">
+            <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Трата</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="week-strip" id="weekStrip"></div>
+
+      <div class="grid-3">
+        <div class="inset-card">
+          <div class="metric-label">Дневной лимит</div>
+          <div class="metric-value" id="dashDailyLimit">0 ₽</div>
+          <div class="metric-foot" id="dashDailySub">До конца месяца</div>
+        </div>
+        <div class="inset-card">
+          <div class="metric-label">Свободный остаток</div>
+          <div class="metric-value" id="dashFreeBalance">0 ₽</div>
+          <div class="metric-foot" id="dashBillsSub">С учетом счетов</div>
+        </div>
+        <div class="inset-card">
+          <div class="metric-label">Копилка</div>
+          <div class="metric-value" id="dashSavings">0 ₽</div>
+          <div class="metric-foot" id="dashGoalSub">План не задан</div>
+        </div>
+      </div>
+
+      <div class="search-field">
+        <svg class="sf-icon sf-icon-sm" style="color:var(--label-tertiary);" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        <input type="text" id="quickInput" placeholder="Задача (#работа #личное #идея !срочно) или сумма (-450 кофе)" enterkeyhint="done" onkeydown="if(event.key==='Enter') smartCapture()" />
+        <button class="btn btn-tinted btn-sm" onclick="smartCapture()">Добавить</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="section-header">
+            <span class="section-title">На сегодня</span>
+            <button class="text-btn text-btn-sm" onclick="switchView('tasks')">Все задачи</button>
+          </div>
+          <div class="table-group" id="todayTasksList"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:16px; min-width:0;">
+          <div>
+            <div class="section-header">
+              <span class="section-title">Фокус</span>
+              <span style="font-size:12px; color:var(--label-secondary); font-variant-numeric:tabular-nums;" id="growthBadge">0 ч</span>
+            </div>
+            <div class="inset-card">
+              <div class="state-pills" id="moodPills">
+                <button class="state-pill" data-mood="Спокойно" onclick="setMood('Спокойно')">Спокойно</button>
+                <button class="state-pill" data-mood="В фокусе" onclick="setMood('В фокусе')">В фокусе</button>
+                <button class="state-pill" data-mood="Устал" onclick="setMood('Устал')">Устал</button>
+              </div>
+              <input type="text" id="dailyFocusNote" placeholder="Главная задача или заметка дня" onchange="saveDailyNote(this.value)" />
+              <div style="display:flex; align-items:center; gap:6px; margin-top:10px;">
+                <button class="btn btn-sm" onclick="logGrowth(0.5)">+30 мин</button>
+                <button class="btn btn-sm" onclick="logGrowth(1)">+1 ч</button>
+                <button class="text-btn text-btn-sm" style="margin-left:auto;" onclick="resetGrowth()">Сброс</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-header">
+              <span class="section-title">Привычки</span>
+              <div style="display:flex; gap:8px;">
+                <button class="text-btn text-btn-sm" onclick="resetWeekHabits()">Сброс</button>
+                <button class="text-btn text-btn-sm" onclick="addHabitPrompt()">Добавить</button>
+              </div>
+            </div>
+            <div class="table-group" id="habitsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EISENHOWER MATRIX VIEW ==================== -->
+    <section id="view-matrix" class="view">
+      <div class="nav-header">
+        <div>
+          <div class="date-subhead">Приоритеты</div>
+          <h1 class="large-title">Матрица Эйзенхауэра</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn" onclick="switchView('tasks')">К задачам</button>
+          <button class="btn btn-blue" onclick="openTaskSheet()">
+            <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Задача</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="matrix-grid">
+        <div class="quadrant-card">
+          <div class="quadrant-head">
+            <div>
+              <div class="quadrant-title"><span class="q-dot" style="background:var(--sys-red);"></span>1. Срочно и важно</div>
+              <div class="quadrant-sub">Сделать немедленно</div>
+            </div>
+            <button class="text-btn text-btn-sm" onclick="openTaskSheet('q1')">+</button>
+          </div>
+          <div class="table-group" id="matrix-q1"></div>
+        </div>
+
+        <div class="quadrant-card">
+          <div class="quadrant-head">
+            <div>
+              <div class="quadrant-title"><span class="q-dot" style="background:var(--sys-blue);"></span>2. Важно, но не срочно</div>
+              <div class="quadrant-sub">Запланировать</div>
+            </div>
+            <button class="text-btn text-btn-sm" onclick="openTaskSheet('q2')">+</button>
+          </div>
+          <div class="table-group" id="matrix-q2"></div>
+        </div>
+
+        <div class="quadrant-card">
+          <div class="quadrant-head">
+            <div>
+              <div class="quadrant-title"><span class="q-dot" style="background:var(--sys-orange);"></span>3. Срочно, но не важно</div>
+              <div class="quadrant-sub">Делегировать / быстро закрыть</div>
+            </div>
+            <button class="text-btn text-btn-sm" onclick="openTaskSheet('q3')">+</button>
+          </div>
+          <div class="table-group" id="matrix-q3"></div>
+        </div>
+
+        <div class="quadrant-card">
+          <div class="quadrant-head">
+            <div>
+              <div class="quadrant-title"><span class="q-dot" style="background:var(--sys-gray);"></span>4. Не срочно и не важно</div>
+              <div class="quadrant-sub">Отложить или удалить</div>
+            </div>
+            <button class="text-btn text-btn-sm" onclick="openTaskSheet('q4')">+</button>
+          </div>
+          <div class="table-group" id="matrix-q4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SETTINGS ==================== -->
+    <section id="view-settings" class="view">
+      <div class="nav-header">
+        <div>
+          <div class="date-subhead">Система</div>
+          <h1 class="large-title">Настройки</h1>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:18px; max-width:640px;">
+        <!-- Gemini API Key -->
+        <div>
+          <div class="section-header"><span class="section-title">ИИ-помощник Gemini</span></div>
+          <div class="inset-card">
+            <div class="field">
+              <label>Gemini API Key (Google AI Studio)</label>
+              <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." onchange="saveGeminiKey()" />
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span style="font-size:12px; color:var(--label-secondary);">Ключ хранится только локально в браузере</span>
+              <button class="btn btn-purple btn-sm" onclick="openSheet('geminiSheet')">Открыть чат</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div>
+          <div class="section-header"><span class="section-title">Уведомления</span></div>
+          <div class="inset-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
+              <div>
+                <div style="font-size:15px; font-weight:500;">Системные уведомления</div>
+                <div style="font-size:12px; color:var(--label-secondary);" id="notifPermLabel">Не включены</div>
+              </div>
+              <button class="btn btn-tinted btn-sm" onclick="requestNotifPermission()">Разрешить</button>
+            </div>
+            <div class="field-row" style="margin-bottom:10px;">
+              <div class="field" style="margin-bottom:0;">
+                <label>Утренняя сводка</label>
+                <input type="time" id="notifMorningTime" value="09:00" onchange="saveNotifSettings()" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>Вечерняя проверка</label>
+                <input type="time" id="notifEveningTime" value="21:00" onchange="saveNotifSettings()" />
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <label style="font-size:13px; color:var(--label-secondary); display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" style="width:auto;" id="notifBillsToggle" checked onchange="saveNotifSettings()" />
+                Напоминать о счетах за 2 дня и делах в календаре
+              </label>
+              <button class="text-btn text-btn-sm" onclick="sendTestNotification()">Проверить</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Firebase Sync -->
+        <div>
+          <div class="section-header"><span class="section-title">Облачная синхронизация (Firebase)</span></div>
+          <div class="inset-card">
+            <div class="field">
+              <label>Config JSON</label>
+              <input type="text" id="fbConfigInput" placeholder='{"apiKey":"...","projectId":"..."}' />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Email</label>
+                <input type="email" id="fbEmail" placeholder="name@icloud.com" autocomplete="email" />
+              </div>
+              <div class="field">
+                <label>Пароль</label>
+                <input type="password" id="fbPassword" placeholder="Пароль" autocomplete="current-password" />
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-blue btn-sm" onclick="connectFirebase()">Войти</button>
+              <button class="btn btn-sm" onclick="connectFirebaseGoogle()">Google</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backup & Wipe -->
+        <div>
+          <div class="section-header"><span class="section-title">Резервная копия</span></div>
+          <div class="inset-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-sm" onclick="exportBackup()">Экспорт JSON</button>
+              <label class="btn btn-sm" style="cursor:pointer; width:auto;">
+                Импорт JSON
+                <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+              </label>
+            </div>
+            <button class="btn btn-red-tinted btn-sm" onclick="wipeAllData()">Стереть все</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="hud-pill" id="toast">Сохранено</div>
+
+  <!-- ==================== SHEETS ==================== -->
+
+  <!-- Gemini AI Sheet -->
+  <div class="sheet-overlay" id="geminiSheet">
+    <div class="sheet-card" style="max-width:480px;">
+      <div class="sheet-top">
+        <span class="sheet-title" style="display:flex; align-items:center; gap:6px;">
+          <svg class="sf-icon sf-icon-sm" style="color:var(--sys-purple);" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></svg>
+          Gemini AI
+        </span>
+        <button class="text-btn" style="font-weight:600;" onclick="closeSheet('geminiSheet')">Закрыть</button>
+      </div>
+
+      <div class="chat-box" id="geminiChatBox">
+        <div class="chat-msg ai">Задайте вопрос по вашим задачам, бюджету, кэшбэкам или попросите составить план на день.</div>
+      </div>
+
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="btn btn-sm" onclick="askGeminiPreset('Проанализируй мои текущие задачи и расставь приоритеты по матрице Эйзенхауэра.')">Разобрать задачи</button>
+        <button class="btn btn-sm" onclick="askGeminiPreset('Проанализируй мои финансы, остаток и расходы за текущий период.')">Анализ бюджета</button>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="geminiPromptInput" placeholder="Спросить Gemini..." onkeydown="if(event.key==='Enter') sendGeminiMessage()" />
+        <button class="btn btn-blue" onclick="sendGeminiMessage()">Отправить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transaction Sheet -->
+  <div class="sheet-overlay" id="txSheet">
+    <div class="sheet-card">
+      <div class="sheet-top">
+        <button class="text-btn" onclick="closeSheet('txSheet')">Отмена</button>
+        <span class="sheet-title">Операция</span>
+        <button class="text-btn" style="font-weight:600;" onclick="saveTx()">Готово</button>
+      </div>
+
+      <div class="segmented" style="width:100%; margin-bottom:14px;" id="txTypeSeg">
+        <button class="seg-option active" style="flex:1;" data-type="expense" onclick="setTxType('expense')">Расход</button>
+        <button class="seg-option" style="flex:1;" data-type="income" onclick="setTxType('income')">Доход</button>
+        <button class="seg-option" style="flex:1;" data-type="transfer" onclick="setTxType('transfer')">Перевод</button>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Сумма, ₽</label>
+          <input type="number" id="txAmount" placeholder="0" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label>Дата</label>
+          <input type="date" id="txDate" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label id="txFromLabel">Счет списания</label>
+          <select id="txAccount">
+            <option value="card">Карта</option>
+            <option value="cash">Наличные</option>
+            <option value="savings">Копилка</option>
+          </select>
+        </div>
+        <div class="field" id="txCatField">
+          <label>Категория</label>
+          <select id="txCategory">
+            <option value="Еда и продукты">Еда и продукты</option>
+            <option value="Транспорт">Транспорт</option>
+            <option value="Дом и связь">Дом и связь</option>
+            <option value="Личные траты">Личные траты</option>
+            <option value="Здоровье">Здоровье</option>
+            <option value="Доход">Доход</option>
+          </select>
+        </div>
+        <div class="field" id="txToField" style="display:none;">
+          <label>Счет зачисления</label>
+          <select id="txToAccount">
+            <option value="savings">Копилка</option>
+            <option value="card">Карта</option>
+            <option value="cash">Наличные</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <label>Комментарий</label>
+        <input type="text" id="txNote" placeholder="Необязательно" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Cashback Sheet -->
+  <div class="sheet-overlay" id="cashbackSheet">
+    <div class="sheet-card">
+      <div class="sheet-top">
+        <button class="text-btn" onclick="closeSheet('cashbackSheet')">Отмена</button>
+        <span class="sheet-title">Кэшбэк банка</span>
+        <button class="text-btn" style="font-weight:600;" onclick="saveCashback()">Добавить</button>
+      </div>
+      <div class="field">
+        <label>Банк</label>
+        <input type="text" id="cbBank" placeholder="Например: Т-Банк, Альфа, Сбер" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Категория</label>
+          <input type="text" id="cbCategory" placeholder="Супермаркеты, АЗС..." />
+        </div>
+        <div class="field">
+          <label>Процент, %</label>
+          <input type="number" id="cbPercent" placeholder="5" inputmode="decimal" />
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label>Месяц действия</label>
+        <input type="month" id="cbMonth" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Bill Sheet -->
+  <div class="sheet-overlay" id="billSheet">
+    <div class="sheet-card">
+      <div class="sheet-top">
+        <button class="text-btn" onclick="closeSheet('billSheet')">Отмена</button>
+        <span class="sheet-title">Регулярный платеж</span>
+        <button class="text-btn" style="font-weight:600;" onclick="addBill()">Добавить</button>
+      </div>
+      <div class="field">
+        <label>Название</label>
+        <input type="text" id="billTitle" placeholder="Например: Интернет" />
+      </div>
+      <div class="field-row" style="margin-bottom:0;">
+        <div class="field" style="margin-bottom:0;">
+          <label>Сумма, ₽</label>
+          <input type="number" id="billAmount" placeholder="0" inputmode="decimal" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>День месяца</label>
+          <input type="number" id="billDay" min="1" max="31" value="15" inputmode="numeric" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Sheet (with Due Date & Eisenhower Quadrant) -->
+  <div class="sheet-overlay" id="taskSheet">
+    <div class="sheet-card">
+      <div class="sheet-top">
+        <button class="text-btn" onclick="closeSheet('taskSheet')">Отмена</button>
+        <span class="sheet-title">Новая задача</span>
+        <button class="text-btn" style="font-weight:600;" onclick="saveModalTask()">Добавить</button>
+      </div>
+      <div class="field">
+        <label>Название</label>
+        <input type="text" id="mTaskTitle" placeholder="Что нужно сделать" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Раздел</label>
+          <select id="mTaskContext" onchange="onModalContextChange()">
+            <option value="work">Работа</option>
+            <option value="personal">Личное</option>
+            <option value="idea">Идея</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Список</label>
+          <select id="mTaskBucket">
+            <option value="today">Сегодня</option>
+            <option value="week">На неделю</option>
+            <option value="backlog">Бэклог</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Дата (для календаря)</label>
+          <input type="date" id="mTaskDate" />
+        </div>
+        <div class="field">
+          <label>Матрица Эйзенхауэра</label>
+          <select id="mTaskQuadrant">
+            <option value="q1">1. Срочно и важно</option>
+            <option value="q2" selected>2. Важно, не срочно</option>
+            <option value="q3">3. Срочно, не важно</option>
+            <option value="q4">4. Не срочно, не важно</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label>Повтор</label>
+        <select id="mTaskRepeat">
+          <option value="none">Никогда</option>
+          <option value="weekly">Каждую неделю</option>
+          <option value="monthly">Каждый месяц</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Note / Calendar Note Sheet -->
+  <div class="sheet-overlay" id="noteSheet">
+    <div class="sheet-card">
+      <div class="sheet-top">
+        <button class="text-btn" onclick="closeSheet('noteSheet')">Отмена</button>
+        <span class="sheet-title">Заметка</span>
+        <button class="text-btn" style="font-weight:600;" onclick="saveNote()">Сохранить</button>
+      </div>
+      <div class="field">
+        <label>Заголовок</label>
+        <input type="text" id="noteTitle" placeholder="Заголовок" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Раздел</label>
+          <select id="noteTag">
+            <option value="Проект">Проект</option>
+            <option value="Обучение">Обучение</option>
+            <option value="Идея">Идея</option>
+            <option value="Личное">Личное</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Дата (необязательно)</label>
+          <input type="date" id="noteDate" />
+        </div>
+      </div>
+      <div class="field">
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer; color:var(--label-primary);">
+          <input type="checkbox" style="width:auto;" id="noteNotify" /> Напомнить в эту дату (уведомление)
+        </label>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label>Текст</label>
+        <textarea id="noteBody" placeholder="Текст заметки"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    const STORAGE_KEY = 'life_os_apple_v2_state';
+    const LEGACY_KEYS = ['life_os_apple_v1_state', 'life_os_clean_v1_state', 'life_os_v2_1_state'];
+    const MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+    const DAYS_SHORT = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+    const ACC_NAMES = { card: 'Карта', cash: 'Наличные', savings: 'Копилка' };
+
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    const emptyState = {
+      accounts: { card: 0, cash: 0, savings: 0 },
+      savingsGoal: 0,
+      limits: {},
+      bills: [],
+      cashbacks: [],
+      transactions: [],
+      tasks: [],
+      notes: [],
+      habits: [],
+      growthHours: 0,
+      geminiApiKey: '',
+      reflection: { date: todayISO(), mood: '', note: '' },
+      notifications: { enabled: false, morning: '09:00', evening: '21:00', bills: true, lastFired: {} }
+    };
+
+    let state = loadState();
+    let selectedWeekISO = todayISO();
+    let selectedCalISO = todayISO();
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let taskFilter = 'work';
+    let finPeriod = 'month';
+    let txType = 'expense';
+    let db = null;
+    let currentUser = null;
+
+    function loadState() {
+      try {
+        LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(emptyState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...emptyState,
+          ...parsed,
+          accounts: { ...emptyState.accounts, ...(parsed.accounts || {}) },
+          limits: parsed.limits || {},
+          bills: parsed.bills || [],
+          cashbacks: parsed.cashbacks || [],
+          transactions: parsed.transactions || [],
+          tasks: parsed.tasks || [],
+          notes: parsed.notes || [],
+          habits: parsed.habits || [],
+          reflection: { ...emptyState.reflection, ...(parsed.reflection || {}) },
+          notifications: { ...emptyState.notifications, ...(parsed.notifications || {}) }
+        };
+      } catch {
+        return JSON.parse(JSON.stringify(emptyState));
+      }
+    }
+
+    function saveState(silent = false) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (db && currentUser) {
+        db.collection('users').doc(currentUser.uid).set({ lifeOsData: state }, { merge: true }).catch(console.error);
+      }
+      renderAll();
+      if (!silent) showToast('Сохранено');
+    }
+
+    function wipeAllData() {
+      if (!confirm('Удалить все задачи, операции, счета, кэшбэки, заметки и обнулить балансы?')) return;
+      LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(emptyState));
+      saveState(true);
+      showToast('Данные удалены');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function fmtRub(n) {
+      return new Intl.NumberFormat('ru-RU').format(Math.round(n || 0)) + ' ₽';
+    }
+
+    function formatRuDate(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+    }
+
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + name);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-item[data-view], .tab-item[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === name);
+      });
+      if (name === 'settings') updateSettingsUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSheet(id) { document.getElementById(id).classList.add('open'); }
+    function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+
+    document.querySelectorAll('.sheet-overlay').forEach(overlay => {
+      overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') document.querySelectorAll('.sheet-overlay.open').forEach(m => m.classList.remove('open'));
+    });
+
+    // ==================== NOTIFICATIONS ====================
+    function updateSettingsUI() {
+      const supported = 'Notification' in window;
+      const perm = supported ? Notification.permission : 'unsupported';
+      const label = document.getElementById('notifPermLabel');
+      if (!supported) label.textContent = 'Баннеры внутри приложения';
+      else if (perm === 'granted') label.textContent = 'Разрешены';
+      else if (perm === 'denied') label.textContent = 'Заблокированы в браузере';
+      else label.textContent = 'Не включены';
+
+      document.getElementById('notifMorningTime').value = state.notifications.morning || '09:00';
+      document.getElementById('notifEveningTime').value = state.notifications.evening || '21:00';
+      document.getElementById('notifBillsToggle').checked = state.notifications.bills !== false;
+      document.getElementById('geminiApiKeyInput').value = state.geminiApiKey || '';
+    }
+
+    async function requestNotifPermission() {
+      if (!('Notification' in window)) {
+        state.notifications.enabled = true;
+        saveState(true);
+        showToast('Включено');
+        return;
+      }
+      const res = await Notification.requestPermission();
+      state.notifications.enabled = (res === 'granted');
+      saveState(true);
+      updateSettingsUI();
+      if (res === 'granted') fireNotification('Life OS', 'Уведомления включены');
+      else showToast('Работают баннеры внутри приложения');
+    }
+
+    function saveNotifSettings() {
+      state.notifications.morning = document.getElementById('notifMorningTime').value;
+      state.notifications.evening = document.getElementById('notifEveningTime').value;
+      state.notifications.bills = document.getElementById('notifBillsToggle').checked;
+      saveState(true);
+    }
+
+    function fireNotification(title, body) {
+      showToast(`${title}: ${body}`);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try { new Notification(title, { body }); } catch (e) { console.warn(e); }
+      }
+    }
+
+    function sendTestNotification() {
+      const todayCount = state.tasks.filter(t => !t.done && (t.bucket === 'today' || t.dueDate === todayISO())).length;
+      fireNotification('Life OS', `Задач на сегодня: ${todayCount}`);
+    }
+
+    function checkScheduledNotifications() {
+      const now = new Date();
+      const dateStr = todayISO();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const fired = state.notifications.lastFired || {};
+
+      if (hhmm === state.notifications.morning && fired.morning !== dateStr) {
+        fired.morning = dateStr;
+        state.notifications.lastFired = fired;
+        saveState(true);
+        const calNotesToday = state.notes.filter(n => n.date === dateStr && n.notify);
+        const count = state.tasks.filter(t => !t.done && (t.bucket === 'today' || t.dueDate === dateStr)).length;
+        const extra = calNotesToday.length ? ` · Заметок: ${calNotesToday.length}` : '';
+        fireNotification('Life OS', `Задач на сегодня: ${count}${extra}`);
+      }
+
+      if (hhmm === state.notifications.evening && fired.evening !== dateStr) {
+        fired.evening = dateStr;
+        state.notifications.lastFired = fired;
+        saveState(true);
+        fireNotification('Life OS', 'Проверьте задачи и привычки за день');
+      }
+
+      if (state.notifications.bills && fired.bills !== dateStr) {
+        const curMonthKey = dateStr.slice(0, 7);
+        const upcoming = state.bills.filter(b => {
+          if (b.paidMonths.includes(curMonthKey)) return false;
+          const diff = b.day - now.getDate();
+          return diff >= 0 && diff <= 2;
+        });
+        if (upcoming.length > 0) {
+          fired.bills = dateStr;
+          state.notifications.lastFired = fired;
+          saveState(true);
+          fireNotification('Платеж', `${upcoming[0].title}: ${fmtRub(upcoming[0].amount)}`);
+        }
+      }
+    }
+    setInterval(checkScheduledNotifications, 30000);
+
+    // ==================== GEMINI AI ASSISTANT ====================
+    function saveGeminiKey() {
+      state.geminiApiKey = document.getElementById('geminiApiKeyInput').value.trim();
+      saveState();
+    }
+
+    function askGeminiPreset(text) {
+      document.getElementById('geminiPromptInput').value = text;
+      sendGeminiMessage();
+    }
+
+    async function sendGeminiMessage() {
+      const input = document.getElementById('geminiPromptInput');
+      const promptText = input.value.trim();
+      if (!promptText) return;
+
+      const chatBox = document.getElementById('geminiChatBox');
+      chatBox.innerHTML += `<div class="chat-msg user">${escapeHtml(promptText)}</div>`;
+      input.value = '';
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      const apiKey = state.geminiApiKey;
+      if (!apiKey) {
+        chatBox.innerHTML += `<div class="chat-msg ai">Укажите Gemini API Key в разделе «Настройки», чтобы активировать ИИ-помощника.</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+        return;
+      }
+
+      const loadingId = 'ai_load_' + Date.now();
+      chatBox.innerHTML += `<div class="chat-msg ai" id="${loadingId}">Думаю...</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      const contextSummary = {
+        date: todayISO(),
+        accounts: state.accounts,
+        savingsGoal: state.savingsGoal,
+        activeTasks: state.tasks.filter(t => !t.done).map(t => ({ title: t.title, context: t.context, quadrant: t.quadrant, dueDate: t.dueDate })),
+        bills: state.bills.map(b => ({ title: b.title, amount: b.amount, day: b.day })),
+        cashbacks: state.cashbacks,
+        recentTransactions: state.transactions.slice(0, 15)
+      };
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [{
+                text: `Ты встроенный ИИ-помощник в приложении Life OS. Отвечай кратко, по делу, без лишней воды и мотивационных речей, на русском языке.\nДанные пользователя:\n${JSON.stringify(contextSummary)}\n\nЗапрос пользователя: ${promptText}`
+              }]
+            }]
+          })
+        });
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.error?.message || 'Не удалось получить ответ.';
+        document.getElementById(loadingId).textContent = reply;
+      } catch (err) {
+        document.getElementById(loadingId).textContent = 'Ошибка сети при обращении к Gemini API.';
+      }
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    // ==================== QUICK CAPTURE & TASKS ====================
+    function smartCapture() {
+      const input = document.getElementById('quickInput');
+      let raw = input.value.trim();
+      if (!raw) return;
+
+      const moneyMatch = raw.match(/^([+-])\s*(\d+(?:[.,]\d+)?)\s*(.*)$/);
+      if (moneyMatch) {
+        const sign = moneyMatch[1];
+        const amount = parseFloat(moneyMatch[2].replace(',', '.'));
+        const note = moneyMatch[3].trim() || (sign === '-' ? 'Расход' : 'Доход');
+        if (amount > 0) {
+          const type = sign === '-' ? 'expense' : 'income';
+          if (type === 'expense') state.accounts.card -= amount;
+          else state.accounts.card += amount;
+          state.transactions.unshift({
+            id: 'tx_' + Date.now(),
+            type, amount, account: 'card',
+            category: type === 'expense' ? 'Личные траты' : 'Доход',
+            note, date: todayISO()
+          });
+          input.value = '';
+          saveState(true);
+          showToast(`${sign}${fmtRub(amount)}`);
+          return;
+        }
+      }
+
+      let context = 'personal';
+      let bucket = 'today';
+      let quadrant = 'q2';
+
+      if (/#работа/i.test(raw)) { context = 'work'; raw = raw.replace(/#работа/ig, ''); }
+      if (/#личное/i.test(raw)) { context = 'personal'; raw = raw.replace(/#личное/ig, ''); }
+      if (/#идея/i.test(raw)) { context = 'idea'; bucket = 'backlog'; quadrant = 'q4'; raw = raw.replace(/#идея/ig, ''); }
+      if (/#неделя/i.test(raw)) { bucket = 'week'; raw = raw.replace(/#неделя/ig, ''); }
+      if (/#позже/i.test(raw)) { bucket = 'backlog'; raw = raw.replace(/#позже/ig, ''); }
+      if (/!срочно|!p1/i.test(raw)) { quadrant = 'q1'; raw = raw.replace(/!срочно|!p1/ig, ''); }
+
+      const title = raw.replace(/\s+/g, ' ').trim();
+      if (!title) return;
+
+      state.tasks.unshift({
+        id: 'tsk_' + Date.now(),
+        title, context, bucket, quadrant,
+        dueDate: todayISO(),
+        repeat: 'none', done: false
+      });
+      input.value = '';
+      saveState();
+    }
+
+    function openTaskSheet(defaultQuadrant = 'q2', defaultDate = '') {
+      document.getElementById('mTaskTitle').value = '';
+      document.getElementById('mTaskQuadrant').value = defaultQuadrant;
+      document.getElementById('mTaskDate').value = defaultDate;
+      document.getElementById('mTaskContext').value = taskFilter || 'work';
+      onModalContextChange();
+      openSheet('taskSheet');
+    }
+
+    function openTaskSheetWithCalDate() {
+      openTaskSheet('q2', selectedCalISO);
+    }
+
+    function onModalContextChange() {
+      const ctx = document.getElementById('mTaskContext').value;
+      const bucketSel = document.getElementById('mTaskBucket');
+      bucketSel.disabled = (ctx === 'idea');
+      if (ctx === 'idea') bucketSel.value = 'backlog';
+    }
+
+    function saveModalTask() {
+      const title = document.getElementById('mTaskTitle').value.trim();
+      if (!title) return;
+      const context = document.getElementById('mTaskContext').value;
+      const dueDate = document.getElementById('mTaskDate').value || '';
+      let bucket = context === 'idea' ? 'backlog' : document.getElementById('mTaskBucket').value;
+      if (dueDate === todayISO() && context !== 'idea') bucket = 'today';
+
+      state.tasks.unshift({
+        id: 'tsk_' + Date.now(),
+        title, context, bucket,
+        dueDate,
+        quadrant: document.getElementById('mTaskQuadrant').value,
+        repeat: document.getElementById('mTaskRepeat').value,
+        done: false
+      });
+      closeSheet('taskSheet');
+      saveState();
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+
+      if (t.done && t.repeat && t.repeat !== 'none' && !t._spawnedNext) {
+        t._spawnedNext = true;
+        const nextBucket = t.repeat === 'weekly' ? 'week' : 'backlog';
+        state.tasks.push({
+          id: 'tsk_' + (Date.now() + 1),
+          title: t.title, context: t.context, bucket: nextBucket,
+          dueDate: '', quadrant: t.quadrant || 'q2', repeat: t.repeat, done: false
+        });
+      }
+      saveState(true);
+    }
+
+    function moveQuadrant(id, nextQ) {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) { t.quadrant = nextQ; saveState(true); }
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveState(true);
+    }
+
+    function setTaskFilter(filter, btn) {
+      taskFilter = filter;
+      document.querySelectorAll('#taskFilterSeg .seg-option').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTasks();
+    }
+
+    // ==================== HABITS & FOCUS ====================
+    function setMood(mood) {
+      state.reflection = { ...state.reflection, date: todayISO(), mood };
+      saveState(true);
+    }
+    function saveDailyNote(val) {
+      state.reflection = { ...state.reflection, date: todayISO(), note: val.trim() };
+      saveState(true);
+    }
+    function toggleHabitDay(id, idx) {
+      const h = state.habits.find(x => x.id === id);
+      if (h) { h.days[idx] = !h.days[idx]; saveState(true); }
+    }
+    function deleteHabit(id) {
+      state.habits = state.habits.filter(h => h.id !== id);
+      saveState(true);
+    }
+    function resetWeekHabits() {
+      state.habits.forEach(h => h.days = [false,false,false,false,false,false,false]);
+      saveState(true);
+    }
+    function addHabitPrompt() {
+      const name = prompt('Название привычки:');
+      if (name && name.trim()) {
+        state.habits.push({ id: 'h_' + Date.now(), name: name.trim(), days: [false,false,false,false,false,false,false] });
+        saveState();
+      }
+    }
+    function logGrowth(hrs) {
+      state.growthHours = Number((state.growthHours + hrs).toFixed(1));
+      saveState(true);
+    }
+    function resetGrowth() {
+      state.growthHours = 0;
+      saveState(true);
+    }
+
+    // ==================== NOTES & CALENDAR ====================
+    function openNoteSheet(presetDate = '') {
+      document.getElementById('noteTitle').value = '';
+      document.getElementById('noteBody').value = '';
+      document.getElementById('noteDate').value = presetDate;
+      document.getElementById('noteNotify').checked = Boolean(presetDate);
+      openSheet('noteSheet');
+    }
+
+    function openCalNoteSheet() {
+      openNoteSheet(selectedCalISO);
+    }
+
+    function saveNote() {
+      const title = document.getElementById('noteTitle').value.trim();
+      const body = document.getElementById('noteBody').value.trim();
+      const tag = document.getElementById('noteTag').value;
+      const date = document.getElementById('noteDate').value || '';
+      const notify = document.getElementById('noteNotify').checked;
+      if (!title && !body) return;
+
+      state.notes.unshift({
+        id: 'n_' + Date.now(),
+        title: title || 'Заметка',
+        tag, body, date, notify,
+        updatedAt: new Date().toISOString()
+      });
+      closeSheet('noteSheet');
+      saveState();
+    }
+
+    function deleteNote(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      saveState(true);
+    }
+
+    function changeCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderCalendar();
+    }
+
+    function selectCalDate(iso) {
+      selectedCalISO = iso;
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('calMonthLabel').textContent = `${MONTHS[calMonth]} ${calYear}`;
+      const firstDay = new Date(calYear, calMonth, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayStr = todayISO();
+
+      let html = DAYS_SHORT.map(d => `<div class="cal-dow">${d}</div>`).join('');
+      for (let i = 0; i < startOffset; i++) {
+        html += `<div class="cal-day muted"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const hasTask = state.tasks.some(t => t.dueDate === iso);
+        const hasNote = state.notes.some(n => n.date === iso);
+        const cls = [
+          'cal-day',
+          iso === todayStr ? 'today' : '',
+          iso === selectedCalISO ? 'selected' : ''
+        ].join(' ');
+
+        html += `
+          <button class="${cls}" onclick="selectCalDate('${iso}')">
+            <span>${day}</span>
+            <span class="cal-dots">
+              ${hasTask ? '<span class="cal-dot-task"></span>' : ''}
+              ${hasNote ? '<span class="cal-dot-note"></span>' : ''}
+            </span>
+          </button>
+        `;
+      }
+      document.getElementById('notesCalendarGrid').innerHTML = html;
+
+      // Selected date details
+      document.getElementById('selectedCalDateLabel').textContent = formatRuDate(selectedCalISO);
+      const dayTasks = state.tasks.filter(t => t.dueDate === selectedCalISO);
+      const dayNotes = state.notes.filter(n => n.date === selectedCalISO);
+
+      const itemsHtml = [
+        ...dayTasks.map(t => `
+          <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-tertiary-grouped); padding:8px 10px; border-radius:9px;">
+            <span style="font-size:13px; ${t.done ? 'text-decoration:line-through; color:var(--label-tertiary);' : ''}">• ${escapeHtml(t.title)}</span>
+            <span class="tag-pill tag-work">Дело</span>
+          </div>
+        `),
+        ...dayNotes.map(n => `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; background:var(--bg-tertiary-grouped); padding:8px 10px; border-radius:9px;">
+            <div style="min-width:0;">
+              <div style="font-size:13px; font-weight:600;">${escapeHtml(n.title)} ${n.notify ? '🔔' : ''}</div>
+              ${n.body ? `<div style="font-size:12px; color:var(--label-secondary); margin-top:2px;">${escapeHtml(n.body)}</div>` : ''}
+            </div>
+            <span class="tag-pill tag-personal">Заметка</span>
+          </div>
+        `)
+      ].join('');
+
+      document.getElementById('calDateItemsList').innerHTML = itemsHtml || '<div class="empty-msg" style="padding:12px 0;">На эту дату нет дел и заметок</div>';
+    }
+
+    // ==================== FINANCE & CASHBACKS ====================
+    function setFinPeriod(period, btn) {
+      finPeriod = period;
+      document.querySelectorAll('#finPeriodSeg .seg-option').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const customBox = document.getElementById('customPeriodInputs');
+      if (period === 'custom') {
+        customBox.style.display = 'flex';
+        if (!document.getElementById('finStartDate').value) {
+          const d = new Date();
+          document.getElementById('finStartDate').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
+          document.getElementById('finEndDate').value = todayISO();
+        }
+      } else {
+        customBox.style.display = 'none';
+      }
+      renderFinance();
+    }
+
+    function getFilteredTransactions() {
+      const now = new Date();
+      const todayStr = todayISO();
+      return state.transactions.filter(t => {
+        const dStr = t.date.slice(0, 10);
+        if (finPeriod === 'day') return dStr === todayStr;
+        if (finPeriod === 'week') {
+          const dayOfWeek = (now.getDay() + 6) % 7;
+          const mon = new Date(now);
+          mon.setDate(now.getDate() - dayOfWeek);
+          mon.setHours(0, 0, 0, 0);
+          const sun = new Date(mon);
+          sun.setDate(mon.getDate() + 6);
+          sun.setHours(23, 59, 59, 999);
+          const td = new Date(dStr + 'T12:00:00');
+          return td >= mon && td <= sun;
+        }
+        if (finPeriod === 'month') return dStr.startsWith(todayStr.slice(0, 7));
+        if (finPeriod === 'year') return dStr.startsWith(String(now.getFullYear()));
+        if (finPeriod === 'custom') {
+          const s = document.getElementById('finStartDate').value;
+          const e = document.getElementById('finEndDate').value;
+          if (s && dStr < s) return false;
+          if (e && dStr > e) return false;
+          return true;
+        }
+        return true;
+      });
+    }
+
+    function openTxSheet(type) {
+      setTxType(type);
+      document.getElementById('txAmount').value = '';
+      document.getElementById('txNote').value = '';
+      document.getElementById('txDate').value = todayISO();
+      openSheet('txSheet');
+    }
+
+    function setTxType(type) {
+      txType = type;
+      document.querySelectorAll('#txTypeSeg .seg-option').forEach(b => b.classList.toggle('active', b.dataset.type === type));
+      const isTrf = type === 'transfer';
+      document.getElementById('txCatField').style.display = isTrf ? 'none' : 'flex';
+      document.getElementById('txToField').style.display = isTrf ? 'flex' : 'none';
+      document.getElementById('txFromLabel').textContent = type === 'income' ? 'Куда зачислить' : 'Откуда списать';
+    }
+
+    function saveTx() {
+      const amount = parseFloat(document.getElementById('txAmount').value);
+      if (!amount || amount <= 0) { showToast('Введите сумму'); return; }
+
+      const account = document.getElementById('txAccount').value;
+      const toAccount = document.getElementById('txToAccount').value;
+      if (txType === 'transfer' && account === toAccount) {
+        showToast('Выберите разные счета');
+        return;
+      }
+
+      const category = txType === 'transfer'
+        ? `Перевод: ${ACC_NAMES[account]} → ${ACC_NAMES[toAccount]}`
+        : document.getElementById('txCategory').value;
+      const note = document.getElementById('txNote').value.trim();
+      const dateVal = document.getElementById('txDate').value || todayISO();
+
+      if (txType === 'expense') state.accounts[account] -= amount;
+      else if (txType === 'income') state.accounts[account] += amount;
+      else if (txType === 'transfer') {
+        state.accounts[account] -= amount;
+        state.accounts[toAccount] += amount;
+      }
+
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        type: txType, amount, account,
+        toAccount: txType === 'transfer' ? toAccount : null,
+        category, note, date: dateVal
+      });
+
+      closeSheet('txSheet');
+      saveState();
+    }
+
+    function deleteTx(id) {
+      const idx = state.transactions.findIndex(t => t.id === id);
+      if (idx === -1) return;
+      const tx = state.transactions[idx];
+      if (tx.type === 'expense') state.accounts[tx.account] += tx.amount;
+      else if (tx.type === 'income') state.accounts[tx.account] -= tx.amount;
+      else if (tx.type === 'transfer' && tx.toAccount) {
+        state.accounts[tx.account] += tx.amount;
+        state.accounts[tx.toAccount] -= tx.amount;
+      }
+      state.transactions.splice(idx, 1);
+      saveState(true);
+    }
+
+    function saveCashback() {
+      const bank = document.getElementById('cbBank').value.trim();
+      const category = document.getElementById('cbCategory').value.trim();
+      const percent = parseFloat(document.getElementById('cbPercent').value);
+      const month = document.getElementById('cbMonth').value || todayISO().slice(0, 7);
+      if (!bank || !category || !percent) return;
+
+      state.cashbacks.unshift({ id: 'cb_' + Date.now(), bank, category, percent, month });
+      document.getElementById('cbBank').value = '';
+      document.getElementById('cbCategory').value = '';
+      document.getElementById('cbPercent').value = '';
+      closeSheet('cashbackSheet');
+      saveState();
+    }
+
+    function deleteCashback(id) {
+      state.cashbacks = state.cashbacks.filter(c => c.id !== id);
+      saveState(true);
+    }
+
+    function editBalance(acc) {
+      const val = prompt(`Баланс (${ACC_NAMES[acc]}), ₽:`, state.accounts[acc]);
+      if (val !== null && !isNaN(parseFloat(val))) {
+        state.accounts[acc] = parseFloat(val);
+        saveState();
+      }
+    }
+
+    function editGoal() {
+      const val = prompt('Финансовый план / цель накоплений, ₽:', state.savingsGoal || 0);
+      if (val !== null && !isNaN(parseFloat(val)) && parseFloat(val) >= 0) {
+        state.savingsGoal = parseFloat(val);
+        saveState();
+      }
+    }
+
+    function addCategoryLimit() {
+      const cat = prompt('Категория расходов:');
+      if (!cat || !cat.trim()) return;
+      const val = prompt(`Месячный лимит для «${cat.trim()}», ₽:`, 10000);
+      if (val !== null && !isNaN(parseFloat(val)) && parseFloat(val) > 0) {
+        state.limits[cat.trim()] = parseFloat(val);
+        saveState();
+      }
+    }
+
+    function editCategoryLimit(cat) {
+      const cur = state.limits[cat] || 10000;
+      const val = prompt(`Новый лимит для «${cat}», ₽ (0 — удалить):`, cur);
+      if (val === null) return;
+      const num = parseFloat(val);
+      if (num === 0) { delete state.limits[cat]; saveState(); }
+      else if (!isNaN(num) && num > 0) { state.limits[cat] = num; saveState(); }
+    }
+
+    function addBill() {
+      const title = document.getElementById('billTitle').value.trim();
+      const amount = parseFloat(document.getElementById('billAmount').value);
+      const day = Math.min(31, Math.max(1, parseInt(document.getElementById('billDay').value) || 15));
+      if (!title || !amount || amount <= 0) return;
+
+      state.bills.push({ id: 'b_' + Date.now(), title, amount, day, paidMonths: [] });
+      document.getElementById('billTitle').value = '';
+      document.getElementById('billAmount').value = '';
+      closeSheet('billSheet');
+      saveState();
+    }
+
+    function deleteBill(id) {
+      state.bills = state.bills.filter(b => b.id !== id);
+      saveState(true);
+    }
+
+    function toggleBillPaid(id) {
+      const bill = state.bills.find(b => b.id === id);
+      if (!bill) return;
+      const key = todayISO().slice(0, 7);
+      const idx = bill.paidMonths.indexOf(key);
+
+      if (idx === -1) {
+        bill.paidMonths.push(key);
+        state.accounts.card -= bill.amount;
+        state.transactions.unshift({
+          id: 'tx_bill_' + bill.id + '_' + key,
+          type: 'expense', amount: bill.amount, account: 'card',
+          category: 'Дом и связь', note: bill.title, date: todayISO()
+        });
+      } else {
+        bill.paidMonths.splice(idx, 1);
+        state.accounts.card += bill.amount;
+        state.transactions = state.transactions.filter(t => t.id !== ('tx_bill_' + bill.id + '_' + key));
+      }
+      saveState(true);
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function buildWeekStripHTML() {
+      const now = new Date();
+      const dayOfWeek = (now.getDay() + 6) % 7;
+      const monday = new Date(now);
+      monday.setDate(now.getDate() - dayOfWeek);
+      const todayStr = todayISO();
+
+      let html = '';
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const hasTask = state.tasks.some(t => !t.done && t.dueDate === iso);
+        const hasHabit = state.habits.some(h => h.days[i]);
+
+        html += `
+          <button class="day-cell ${iso === todayStr ? 'today' : ''} ${selectedWeekISO === iso ? 'active' : ''}"
+                  onclick="selectedWeekISO='${iso}'; renderAll();">
+            <span class="day-dow">${DAYS_SHORT[i]}</span>
+            <span class="day-num">${d.getDate()}</span>
+            <span class="day-indicators">
+              ${hasTask || hasHabit ? '<span class="ind-dot"></span>' : ''}
+            </span>
+          </button>
+        `;
+      }
+      return html;
+    }
+
+    function renderTaskHTML(t) {
+      const ctxTag = {
+        work: '<span class="tag-pill tag-work">Работа</span>',
+        personal: '<span class="tag-pill tag-personal">Личное</span>',
+        idea: '<span class="tag-pill tag-idea">Идея</span>'
+      }[t.context] || '';
+
+      const dateTag = t.dueDate ? `<span class="tag-pill tag-date">${formatRuDate(t.dueDate)}</span>` : '';
+      const isUrgent = t.quadrant === 'q1' || t.quadrant === 'q3';
+      const checkSvg = t.done
+        ? '<svg style="width:12px;height:12px;stroke:#fff;stroke-width:2.5;fill:none;" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>'
+        : '';
+
+      return `
+        <div class="table-row ${t.done ? 'done' : ''}">
+          <div class="row-lead">
+            <div class="check-hit" onclick="toggleTask('${t.id}')">
+              <div class="reminder-circle ${isUrgent ? 'urgent' : ''} ${t.done ? 'checked' : ''}">${checkSvg}</div>
+            </div>
+            <span class="row-title" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</span>
+          </div>
+          <div class="row-trail">
+            ${dateTag}${ctxTag}
+            <button class="icon-action" title="Удалить" onclick="deleteTask('${t.id}')">
+              <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderToday() {
+      const now = new Date();
+      const actualDateText = now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('todayDateKicker').textContent = actualDateText;
+      document.getElementById('tasksDateKicker').textContent = actualDateText;
+      document.getElementById('finDateKicker').textContent = actualDateText;
+
+      const stripHtml = buildWeekStripHTML();
+      document.getElementById('weekStrip').innerHTML = stripHtml;
+      document.getElementById('tasksWeekStrip').innerHTML = stripHtml;
+
+      const curMonthKey = todayISO().slice(0, 7);
+      const unpaidBills = state.bills
+        .filter(b => !b.paidMonths.includes(curMonthKey))
+        .reduce((s, b) => s + b.amount, 0);
+
+      const liquid = state.accounts.card + state.accounts.cash;
+      const free = liquid - unpaidBills;
+      const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      const daysLeft = Math.max(1, daysInMonth - now.getDate() + 1);
+      const daily = Math.max(0, free / daysLeft);
+
+      const dailyEl = document.getElementById('dashDailyLimit');
+      dailyEl.textContent = fmtRub(daily);
+      dailyEl.style.color = daily > 0 ? 'var(--sys-green)' : 'var(--label-primary)';
+      document.getElementById('dashDailySub').textContent = `${daysLeft} дн. до конца месяца`;
+
+      const freeEl = document.getElementById('dashFreeBalance');
+      freeEl.textContent = fmtRub(free);
+      freeEl.style.color = free < 0 ? 'var(--sys-red)' : 'var(--label-primary)';
+      document.getElementById('dashBillsSub').textContent = unpaidBills > 0 ? `Счета: ${fmtRub(unpaidBills)}` : 'Счета оплачены';
+
+      document.getElementById('dashSavings').textContent = fmtRub(state.accounts.savings);
+      if (state.savingsGoal > 0) {
+        const goalPct = Math.min(100, Math.round((state.accounts.savings / state.savingsGoal) * 100));
+        document.getElementById('dashGoalSub').textContent = `${goalPct}% от ${fmtRub(state.savingsGoal)}`;
+      } else {
+        document.getElementById('dashGoalSub').textContent = 'План не задан';
+      }
+
+      const todayTasks = state.tasks.filter(t => !t.done && (t.bucket === 'today' || t.dueDate === todayISO()));
+      document.getElementById('navTodayCount').textContent = todayTasks.length;
+      document.getElementById('navTasksCount').textContent = state.tasks.filter(t => !t.done).length;
+
+      document.getElementById('todayTasksList').innerHTML = todayTasks.length
+        ? todayTasks.map(renderTaskHTML).join('')
+        : '<div class="empty-msg">Нет задач на сегодня</div>';
+
+      document.querySelectorAll('.state-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.mood === state.reflection.mood);
+      });
+      document.getElementById('dailyFocusNote').value = state.reflection.note || '';
+      document.getElementById('growthBadge').textContent = `${state.growthHours} ч`;
+
+      document.getElementById('habitsList').innerHTML = state.habits.length
+        ? state.habits.map(h => `
+            <div class="habit-row">
+              <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+                <span style="font-size:15px;">${escapeHtml(h.name)}</span>
+                <button class="icon-action" onclick="deleteHabit('${h.id}')">
+                  <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <div class="habit-days">
+                ${DAYS_SHORT.map((d, i) => `
+                  <button class="habit-day-btn ${h.days[i] ? 'active' : ''}" onclick="toggleHabitDay('${h.id}', ${i})">${d}</button>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')
+        : '<div class="empty-msg">Нет привычек</div>';
+    }
+
+    function renderTasks() {
+      const showDone = document.getElementById('toggleDone').checked;
+      const bySelectedDate = document.getElementById('filterBySelectedDate').checked;
+
+      const list = state.tasks.filter(t => {
+        if (!showDone && t.done) return false;
+        if (t.context !== taskFilter) return false;
+        if (bySelectedDate && t.dueDate !== selectedWeekISO) return false;
+        return true;
+      });
+
+      ['today', 'week', 'backlog'].forEach(bucket => {
+        const items = list.filter(t => t.bucket === bucket);
+        document.getElementById('list-' + bucket).innerHTML = items.length
+          ? items.map(renderTaskHTML).join('')
+          : '<div class="empty-msg">Пусто</div>';
+      });
+
+      renderCalendar();
+      renderNotes();
+    }
+
+    function renderNotes() {
+      const query = (document.getElementById('noteSearch').value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('noteSort').value;
+
+      let notes = [...state.notes];
+      if (query) {
+        notes = notes.filter(n =>
+          (n.title + ' ' + n.body + ' ' + n.tag).toLowerCase().includes(query)
+        );
+      }
+
+      notes.sort((a, b) => {
+        if (sortBy === 'newest') return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+        if (sortBy === 'oldest') return (a.updatedAt || '').localeCompare(b.updatedAt || '');
+        if (sortBy === 'alpha') return (a.title || '').localeCompare(b.title || '', 'ru');
+        if (sortBy === 'tag') return (a.tag || '').localeCompare(b.tag || '', 'ru');
+        return 0;
+      });
+
+      document.getElementById('notesList').innerHTML = notes.length
+        ? notes.map(n => `
+            <div class="table-row no-indent" style="align-items:flex-start;">
+              <div style="min-width:0; flex:1;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                  <span style="font-size:15px; font-weight:600;">${escapeHtml(n.title)}</span>
+                  <span class="tag-pill tag-date">${escapeHtml(n.tag)}</span>
+                  ${n.date ? `<span class="tag-pill tag-personal">${formatRuDate(n.date)} ${n.notify ? '🔔' : ''}</span>` : ''}
+                </div>
+                <div style="font-size:14px; color:var(--label-secondary); white-space:pre-line;">${escapeHtml(n.body)}</div>
+              </div>
+              <button class="icon-action" onclick="deleteNote('${n.id}')">
+                <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          `).join('')
+        : '<div class="empty-msg">Нет заметок</div>';
+    }
+
+    function renderMatrix() {
+      ['q1', 'q2', 'q3', 'q4'].forEach(q => {
+        const items = state.tasks.filter(t => !t.done && (t.quadrant || 'q2') === q);
+        document.getElementById('matrix-' + q).innerHTML = items.length
+          ? items.map(t => `
+              <div class="table-row no-indent" style="padding:9px 12px;">
+                <div class="row-lead">
+                  <div class="check-hit" onclick="toggleTask('${t.id}')">
+                    <div class="reminder-circle ${q === 'q1' ? 'urgent' : ''}"></div>
+                  </div>
+                  <span class="row-title" style="font-size:14px;">${escapeHtml(t.title)}</span>
+                </div>
+                <select style="width:auto; padding:3px 6px; font-size:11px; border-radius:6px;" onchange="moveQuadrant('${t.id}', this.value)">
+                  <option value="q1" ${q==='q1'?'selected':''}>Q1</option>
+                  <option value="q2" ${q==='q2'?'selected':''}>Q2</option>
+                  <option value="q3" ${q==='q3'?'selected':''}>Q3</option>
+                  <option value="q4" ${q==='q4'?'selected':''}>Q4</option>
+                </select>
+              </div>
+            `).join('')
+          : '<div class="empty-msg" style="padding:18px 8px;">Нет задач</div>';
+      });
+    }
+
+    function renderFinance() {
+      document.getElementById('accCard').textContent = fmtRub(state.accounts.card);
+      document.getElementById('accCash').textContent = fmtRub(state.accounts.cash);
+      document.getElementById('accSavings').textContent = fmtRub(state.accounts.savings);
+
+      if (state.savingsGoal > 0) {
+        const pct = Math.min(100, Math.round((state.accounts.savings / state.savingsGoal) * 100));
+        document.getElementById('finGoalSub').textContent = `${pct}% от ${fmtRub(state.savingsGoal)}`;
+      } else {
+        document.getElementById('finGoalSub').textContent = 'Нажмите, чтобы задать план';
+      }
+
+      const periodLabels = { day: 'За сегодня', week: 'За текущую неделю', month: 'За текущий месяц', year: 'За текущий год', custom: 'За выбранный период' };
+      document.getElementById('finPeriodName').textContent = periodLabels[finPeriod] || '';
+
+      const periodTxs = getFilteredTransactions();
+      let inc = 0, exp = 0;
+      const spendByCat = {};
+
+      periodTxs.forEach(t => {
+        if (t.type === 'income') inc += t.amount;
+        if (t.type === 'expense') {
+          exp += t.amount;
+          spendByCat[t.category] = (spendByCat[t.category] || 0) + t.amount;
+        }
+      });
+
+      const net = inc - exp;
+      document.getElementById('finPeriodInc').textContent = '+' + fmtRub(inc);
+      document.getElementById('finPeriodExp').textContent = '−' + fmtRub(exp);
+      const netEl = document.getElementById('finPeriodNet');
+      netEl.textContent = (net >= 0 ? '+' : '−') + fmtRub(Math.abs(net));
+      netEl.style.color = net > 0 ? 'var(--sys-green)' : net < 0 ? 'var(--sys-red)' : 'var(--label-primary)';
+      document.getElementById('finNetSub').textContent = net >= 0 ? 'Положительный баланс' : 'Расходы превышают доходы';
+
+      renderFinanceCharts(periodTxs, spendByCat, exp);
+
+      // Transactions List
+      const query = (document.getElementById('txSearch').value || '').trim().toLowerCase();
+      const filtered = query
+        ? periodTxs.filter(t => (t.category + ' ' + (t.note || '')).toLowerCase().includes(query))
+        : periodTxs;
+
+      document.getElementById('txCountLabel').textContent = `${filtered.length}`;
+      document.getElementById('txList').innerHTML = filtered.length
+        ? filtered.map(t => {
+            const sign = t.type === 'income' ? '+' : t.type === 'expense' ? '−' : '';
+            const cls = t.type === 'income' ? 'amt-in' : t.type === 'expense' ? 'amt-out' : 'amt-trf';
+            const accTag = t.type !== 'transfer' ? ` · ${ACC_NAMES[t.account] || ''}` : '';
+            return `
+              <div class="table-row no-indent">
+                <div style="min-width:0;">
+                  <div class="row-title">${escapeHtml(t.category)}${t.note ? ' — ' + escapeHtml(t.note) : ''}</div>
+                  <div class="row-subtitle">${formatRuDate(t.date.slice(0,10))}${accTag}</div>
+                </div>
+                <div class="row-trail">
+                  <span class="amount-text ${cls}">${sign}${fmtRub(t.amount)}</span>
+                  <button class="icon-action" onclick="deleteTx('${t.id}')">
+                    <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : '<div class="empty-msg">Нет операций за период</div>';
+
+      // Cashbacks
+      document.getElementById('cashbacksList').innerHTML = state.cashbacks.length
+        ? state.cashbacks.map(c => `
+            <div class="table-row no-indent">
+              <div style="min-width:0;">
+                <div class="row-title">${escapeHtml(c.bank)} — ${escapeHtml(c.category)}</div>
+                <div class="row-subtitle">${c.month}</div>
+              </div>
+              <div class="row-trail">
+                <span class="cashback-badge">${c.percent}%</span>
+                <button class="icon-action" onclick="deleteCashback('${c.id}')">
+                  <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+            </div>
+          `).join('')
+        : '<div class="empty-msg">Нет сохраненных кэшбэков</div>';
+
+      // Bills
+      const curMonthKey = todayISO().slice(0, 7);
+      document.getElementById('billsList').innerHTML = state.bills.length
+        ? state.bills.map(b => {
+            const paid = b.paidMonths.includes(curMonthKey);
+            const checkSvg = paid
+              ? '<svg style="width:12px;height:12px;stroke:#fff;stroke-width:2.5;fill:none;" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>'
+              : '';
+            return `
+              <div class="table-row ${paid ? 'done' : ''}">
+                <div class="row-lead">
+                  <div class="check-hit" onclick="toggleBillPaid('${b.id}')">
+                    <div class="reminder-circle ${paid ? 'checked' : ''}">${checkSvg}</div>
+                  </div>
+                  <div style="min-width:0;">
+                    <div class="row-title">${escapeHtml(b.title)}</div>
+                    <div class="row-subtitle">${b.day}-го числа</div>
+                  </div>
+                </div>
+                <div class="row-trail">
+                  <span class="amount-text">${fmtRub(b.amount)}</span>
+                  <button class="icon-action" onclick="deleteBill('${b.id}')">
+                    <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : '<div class="empty-msg">Нет регулярных платежей</div>';
+
+      // Limits (always calculated against current month expenses)
+      const monthSpend = {};
+      state.transactions
+        .filter(t => t.type === 'expense' && t.date.startsWith(curMonthKey))
+        .forEach(t => { monthSpend[t.category] = (monthSpend[t.category] || 0) + t.amount; });
+
+      const limitEntries = Object.entries(state.limits);
+      document.getElementById('limitsList').innerHTML = limitEntries.length
+        ? limitEntries.map(([cat, limit]) => {
+            const spent = monthSpend[cat] || 0;
+            const pct = Math.min(100, Math.round((spent / limit) * 100));
+            const color = pct >= 100 ? 'var(--sys-red)' : pct >= 80 ? 'var(--sys-orange)' : 'var(--sys-blue)';
+            return `
+              <div class="limit-item">
+                <div class="limit-meta">
+                  <span style="font-weight:500;">${escapeHtml(cat)}</span>
+                  <span style="color:var(--label-secondary); font-variant-numeric:tabular-nums; cursor:pointer;" onclick="editCategoryLimit('${escapeHtml(cat)}')">
+                    ${fmtRub(spent)} из ${fmtRub(limit)}
+                  </span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width:${pct}%; background:${color};"></div>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : '<div class="empty-msg">Нет лимитов</div>';
+    }
+
+    function renderFinanceCharts(txs, spendByCat, totalExp) {
+      // 1. Bar chart grouped by day or month
+      const groups = {};
+      txs.forEach(t => {
+        if (t.type === 'transfer') return;
+        const key = finPeriod === 'year' ? t.date.slice(0, 7) : t.date.slice(5, 10);
+        if (!groups[key]) groups[key] = { inc: 0, exp: 0 };
+        if (t.type === 'income') groups[key].inc += t.amount;
+        if (t.type === 'expense') groups[key].exp += t.amount;
+      });
+
+      const keys = Object.keys(groups).sort().slice(-10);
+      const maxVal = Math.max(1, ...keys.map(k => Math.max(groups[k].inc, groups[k].exp)));
+
+      document.getElementById('finBarChart').innerHTML = keys.length
+        ? keys.map(k => {
+            const hInc = Math.round((groups[k].inc / maxVal) * 100);
+            const hExp = Math.round((groups[k].exp / maxVal) * 100);
+            return `
+              <div class="bar-col" title="${k}: +${fmtRub(groups[k].inc)} / −${fmtRub(groups[k].exp)}">
+                <div class="bar-pair">
+                  <div class="bar-fill" style="height:${hInc}%; background:var(--sys-green);"></div>
+                  <div class="bar-fill" style="height:${hExp}%; background:var(--sys-red);"></div>
+                </div>
+                <span class="bar-lbl">${k}</span>
+              </div>
+            `;
+          }).join('')
+        : '<div class="empty-msg" style="width:100%; align-self:center;">Нет данных для графика</div>';
+
+      // 2. Category breakdown chart
+      const catEntries = Object.entries(spendByCat).sort((a, b) => b[1] - a[1]);
+      document.getElementById('finCatChart').innerHTML = catEntries.length
+        ? catEntries.map(([cat, amt]) => {
+            const pct = totalExp > 0 ? Math.round((amt / totalExp) * 100) : 0;
+            return `
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+                  <span>${escapeHtml(cat)}</span>
+                  <span style="color:var(--label-secondary); font-variant-numeric:tabular-nums;">${fmtRub(amt)} (${pct}%)</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width:${pct}%; background:var(--sys-blue);"></div>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : '<div class="empty-msg">Нет расходов за период</div>';
+    }
+
+    function renderAll() {
+      renderToday();
+      renderTasks();
+      renderFinance();
+      renderMatrix();
+    }
+
+    // ==================== BACKUP & FIREBASE ====================
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `life-os-${todayISO()}.json`;
+      a.click();
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          state = { ...emptyState, ...JSON.parse(ev.target.result) };
+          saveState();
+        } catch { showToast('Ошибка файла'); }
+      };
+      reader.readAsText(file);
+    }
+
+    const DEFAULT_FB_CFG = '{"apiKey":"AIzaSyBj5Fg1gt8J-_pVztrPQEUU1j8fefsEaz8","authDomain":"life-os-2bbbb.firebaseapp.com","projectId":"life-os-2bbbb","storageBucket":"life-os-2bbbb.firebasestorage.app","messagingSenderId":"219174837602","appId":"1:219174837602:web:ab7c5e1f4718aacca8e03b"}';
+
+    function initFirebase() {
+      const raw = document.getElementById('fbConfigInput').value.trim() || localStorage.getItem('life_os_fb_cfg') || DEFAULT_FB_CFG;
+      if (!raw) return false;
+      try {
+        const cfg = JSON.parse(raw);
+        localStorage.setItem('life_os_fb_cfg', raw);
+        if (!firebase.apps.length) firebase.initializeApp(cfg);
+        db = firebase.firestore();
+        firebase.auth().onAuthStateChanged(user => {
+          if (user) {
+            currentUser = user;
+            document.getElementById('syncDot').classList.add('online');
+            document.getElementById('syncLabel').textContent = user.email || 'Cloud';
+            db.collection('users').doc(user.uid).onSnapshot(doc => {
+              if (doc.exists && doc.data().lifeOsData) {
+                state = { ...emptyState, ...doc.data().lifeOsData };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                renderAll();
+              }
+            });
+          }
+        });
+        return true;
+      } catch {
+        showToast('Некорректный JSON');
+        return false;
+      }
+    }
+
+    function connectFirebase() {
+      if (!initFirebase()) return;
+      const email = document.getElementById('fbEmail').value.trim();
+      const pass = document.getElementById('fbPassword').value;
+      if (!email || !pass) return;
+      firebase.auth().signInWithEmailAndPassword(email, pass)
+        .catch(() => firebase.auth().createUserWithEmailAndPassword(email, pass))
+        .then(() => showToast('Подключено'))
+        .catch(err => alert(err.message));
+    }
+
+    function connectFirebaseGoogle() {
+      if (!initFirebase()) return;
+      firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())
+        .then(() => showToast('Подключено'))
+        .catch(err => alert(err.message));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedCfg = localStorage.getItem('life_os_fb_cfg') || DEFAULT_FB_CFG;
+      if (savedCfg) {
+        document.getElementById('fbConfigInput').value = savedCfg;
+        initFirebase();
+      }
+      document.getElementById('cbMonth').value = todayISO().slice(0, 7);
+      renderAll();
+      checkScheduledNotifications();
+    });
+  </script>
+</body>
+</html>
